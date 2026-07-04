@@ -1,0 +1,113 @@
+import type { Messages } from "./types";
+import { site } from "@/data/site";
+
+export const tr: Messages = {
+  header: {
+    logoAlt: `${site.brand.name} logo`,
+    searchAriaLabel: "Ara",
+    navigationLabel: "Ana navigasyon",
+    openMenu: "Menüyü aç",
+    closeMenu: "Menüyü kapat",
+    menuSrOnly: "Ana menü",
+    languageLabel: "Dil seçimi",
+    nav: {
+      ...site.navigation.labels.tr,
+    },
+    instagram: {
+      buttonAriaLabel: "Instagram",
+      menuAriaLabel: "Instagram hesapları",
+      menuTitle: "Instagram Hesaplarımız",
+      accounts: [
+        {
+          title: site.social.instagramAccounts.primary.title,
+          description: site.social.instagramAccounts.primary.descriptionTr,
+          url: site.contact.instagramUrl,
+        },
+        {
+          title: site.social.instagramAccounts.founder.title,
+          description: site.social.instagramAccounts.founder.descriptionTr,
+          url: site.social.instagramAccounts.founder.url,
+        },
+      ],
+    },
+  },
+  languageSwitcher: {
+    tr: "TR",
+    en: "EN",
+  },
+  hero: {
+    slogan: site.brand.slogan.tr,
+    imageAlt: `${site.brand.name} ana sayfa görseli`,
+    slideAriaLabel: "{index}. fotoğrafa geç",
+    title: "Her porselen bir hikaye taşır.",
+    bodyLines: [
+      "Seni hatırlatır, sana eşlik eder.",
+      "Kendinle yeniden buluşmana vesile olur.",
+    ],
+    ctaLabel: site.ui.heroCta.tr,
+  },
+  home: {
+    hakkimda: {
+      title: "Hakkımda",
+      paragraphs: [
+        `Ben ${site.person.founderFirstName}.`,
+        "“Başka bir yol mümkün olmalı” diyen bir sesin peşinden, avukatlıktan porselene uzanan bir hikâyenin anlatıcısıyım.",
+        "Bir merakla, küçük bir denemeyle başlayan çamurla temas, zamanla bir tutkuya dönüştü. O tutkuyla birlikte önümde yeni bir yol açıldı.",
+        `${site.person.cityPair.tr} arasında, her iki şehrin de bana kattıklarıyla yoluma devam ediyorum. Şu anda ${site.person.studioLocation.tr}'nda bulunan atölyemde çalışmalarımı sürdürüyorum.`,
+      ],
+    },
+    markaHikayesi: {
+      title: "Marka Hikâyesi",
+      paragraphs: [
+        `${site.brand.name}, “cömert ruh” anlamına gelir; bizi kendimize hatırlatır.`,
+        "Her şeyin hızlandığı, anların hızla tüketildiği, kusursuz formların öne çıkarıldığı bir dünyada kusurlu mükemmelliği ilke edinir.",
+        "Her parça elde üretilir ve her biri kendine özgüdür. Taşıdığı izler, karakterini oluşturur; hikâyesiyle sahibini bulur.",
+        `${site.brand.name}, hayatın içinden geçen anlara sessizce eşlik eder.`,
+        "Her parça, kendine ait küçük notlarla size ulaşır; sizi size yansıtır.",
+      ],
+    },
+    urunler: {
+      title: "Ürünler",
+      paragraphs: [
+        "Turna kuşu, yeni başlangıçların, sürece güvenmenin, özgürlüğün ve bereketin simgesidir. ♥️",
+        "Gökyüzüyle yeryüzü arasında bir köprü gibi, kalbinden geçen her ne ise sessizce eşlik eder.",
+        "Ve usulca fısıldar: “Devam et”",
+      ],
+    },
+    basinda: {
+      title: "Basında",
+      intro: `${site.brand.name}'nın tasarım yolculuğunu anlatan seçili röportajlar ve yayınlar.`,
+      cards: [
+        {
+          publicationLabel: "Yayın",
+          publication: "MAG Dergi",
+          title: `Çatlaklardan Sızan Işık – ${site.brand.name} Design`,
+          description: `${site.brand.name} Design'ın kuruluş hikâyesini, tasarım anlayışını ve markanın ilham kaynaklarını anlatan MAG Dergi röportajı.`,
+          url: site.media.pressLinks.mag,
+          date: "11 Mayıs 2026",
+          cta: "Röportajı Oku",
+        },
+        {
+          publicationLabel: "Yayın",
+          publication: "Milliyet Pembenar",
+          title:
+            "Çamurla tanıştı, avukatlığı bıraktı: 40'tan sonra kariyer değiştirdi",
+          description: `${site.brand.name} kurucusu ${site.person.founderFullName}'ın avukatlıktan porselen tasarımına uzanan dönüşüm hikâyesini anlatan Milliyet röportajı.`,
+          url: site.media.pressLinks.milliyet,
+          cta: "Röportajı Oku",
+        },
+      ],
+    },
+    iletisim: {
+      title: "İletişim",
+      address: site.contact.address,
+      note: "Instagram hesapları sayfanın üst kısmındaki ikon üzerinden erişilebilir.",
+    },
+  },
+  backToTop: {
+    ariaLabel: "Yukarı çık",
+  },
+  footer: {
+    copyrightText: site.brand.name,
+  },
+};

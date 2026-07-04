@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #b89a80;
+  --secondary: #e8ddd0;
+  --accent: #b3262d;
+  --background: #f5f0e6;
+  --surface: #ece3d7;
+  --text: #5c4c42;
+  --muted: #7d6b60;
+  --border: #d7c9b7;
+
+  --color-primary: #b89a80;
+  --color-secondary: #e8ddd0;
+  --color-background: #f5f0e6;
+  --color-text: #5c4c42;
+  --color-accent: #b3262d;
+
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-background: var(--background);
+  --color-text: var(--text);
+  --color-accent: var(--accent);
+
+  --haelka-peanut: var(--color-primary);
+  --haelka-cream: var(--surface);
+  --haelka-chalk-beige: var(--color-secondary);
+  --haelka-neutral: var(--border);
+  --haelka-white-beige: var(--color-background);
+  --haelka-peach-cream: #e3d4c1;
+  --haelka-ink: var(--color-text);
+  --haelka-ink-soft: var(--muted);
+
+  --color-hero-control-text: #2e2420;
+  --color-hero-control-ring: #8c6d5e;
+  --color-hero-body-text: #3b2f2a;
+  --color-hero-cta-text: #2f2521;
+  --color-site-header-bg: rgba(250, 248, 245, 0.8);
+  --color-hero-control-border: rgba(46, 36, 32, 0.35);
+  --color-hero-control-shadow: rgba(46, 36, 32, 0.16);
+  --color-hero-cta-border: rgba(59, 47, 41, 0.66);
+  --color-hero-cta-bg: rgba(247, 241, 233, 0.65);
+  --color-hero-cta-bg-hover: rgba(255, 255, 255, 0.78);
+  --color-hero-cta-shadow-hover: rgba(92, 76, 66, 0.14);
+}
+
+/* Theme architecture prepared for future client dark mode */
+[data-theme="dark"] {
+  --primary: #8f7965;
+  --secondary: #3a332d;
+  --accent: #d76164;
+  --background: #1f1a16;
+  --surface: #2a2420;
+  --text: #f1e8dc;
+  --muted: #c2b09d;
+  --border: #4a3f35;
+}
+
+/* Global küçük iyileştirmeler */
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--haelka-white-beige);
+  color: var(--haelka-ink);
+  font-size: 3rem;
+  line-height: 1.65;
+  position: relative;
+}
+
+/* Premium, low-contrast organic texture layer across the full site */
+body.site-texture::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.5;
+  mix-blend-mode: soft-light;
+  background-image:
+    radial-gradient(
+      120% 95% at 12% 10%,
+      rgba(255, 255, 255, 0.44) 0%,
+      rgba(255, 255, 255, 0) 58%
+    ),
+    radial-gradient(
+      95% 80% at 88% 20%,
+      rgba(238, 227, 208, 0.33) 0%,
+      rgba(238, 227, 208, 0) 58%
+    ),
+    radial-gradient(
+      120% 120% at 50% 92%,
+      rgba(216, 207, 191, 0.2) 0%,
+      rgba(216, 207, 191, 0) 60%
+    ),
+    linear-gradient(
+      115deg,
+      rgba(248, 246, 242, 0.64) 0%,
+      rgba(243, 234, 216, 0.36) 38%,
+      rgba(248, 246, 242, 0.58) 100%
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1200' preserveAspectRatio='none'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0.028'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 1024px) {
+  body.site-texture::before {
+    opacity: 0.38;
+  }
+}
+
+/* Smooth scrolling and account for fixed header */
+html {
+  font-size: clamp(16.5px, 0.25vw + 16px, 17.5px);
+  scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
+}

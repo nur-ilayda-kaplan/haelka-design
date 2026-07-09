@@ -1,9 +1,11 @@
+export type ProductCategoryKey = "featured" | "collection";
+
 export type Product = {
   id: string;
   slug: string;
   title: string;
   description: string;
-  category: string;
+  category: ProductCategoryKey;
   desktopImage: string;
   mobileImage: string;
   alt: string;

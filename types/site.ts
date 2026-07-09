@@ -30,7 +30,6 @@ export type SiteConfig = {
   assets: {
     logo: { primary: string; secondary: string };
     hero: { main: string; slides: string[] };
-    homeCategories: Array<{ title: string; imageSrc: string }>;
   };
   media: {
     pressLinks: { mag: string; milliyet: string };
@@ -59,7 +58,6 @@ export type SiteConfig = {
   };
   ui: {
     heroCta: { tr: string; en: string };
-    product: { notFoundTitleTr: string; backToProductsTr: string };
     cta: {
       contact: { tr: string; en: string };
       products: { tr: string; en: string };
@@ -76,10 +74,5 @@ export type SiteConfig = {
       twitterSite: string;
     };
     home: { title: string; description: string };
-    hakkimda: { title: string; description: string };
-    basinda: { title: string; description: string };
-    iletisim: { title: string; description: string };
-    markaHikayesi: { title: string; description: string };
-    urunler: { title: string; description: string };
   };
 };

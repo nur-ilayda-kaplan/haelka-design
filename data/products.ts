@@ -3,11 +3,11 @@ import type { Product } from "@/types/product";
 export const productCategories = {
   featured: {
     key: "featured",
-    title: "Featured",
+    title: { tr: "Öne Çıkan", en: "Featured" },
   },
   collection: {
     key: "collection",
-    title: "Collection",
+    title: { tr: "Koleksiyon", en: "Collection" },
   },
 } as const;
 

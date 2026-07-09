@@ -1,0 +1,136 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import Image from "next/image";
+import { AnimatePresence, motion } from "framer-motion";
+import { useLanguage } from "@/components/LanguageProvider";
+import { productCategories } from "@/data/products";
+import type { Product } from "@/types/product";
+
+type ProductModalProps = {
+  product: Product | null;
+  onClose: () => void;
+};
+
+export default function ProductModal({ product, onClose }: ProductModalProps) {
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const { language, messages } = useLanguage();
+
+  useEffect(() => {
+    if (!product) {
+      return;
+    }
+
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    panelRef.current?.focus();
+
+    return () => {
+      previouslyFocused?.focus();
+    };
+  }, [product]);
+
+  useEffect(() => {
+    if (!product) {
+      return;
+    }
+
+    const onPointerDown = (event: MouseEvent | TouchEvent) => {
+      const target = event.target as Node | null;
+
+      if (!panelRef.current || !target) {
+        return;
+      }
+
+      if (!panelRef.current.contains(target)) {
+        onClose();
+      }
+    };
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    };
+
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("touchstart", onPointerDown, { passive: true });
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("touchstart", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [product, onClose]);
+
+  return (
+    <AnimatePresence>
+      {product ? (
+        <motion.div
+          className="fixed inset-0 z-70 flex items-center justify-center bg-[rgba(46,36,32,0.45)] p-4 backdrop-blur-sm"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <motion.div
+            ref={panelRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="product-modal-title"
+            tabIndex={-1}
+            initial={{ opacity: 0, scale: 0.95, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 12 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="relative flex w-full max-w-2xl max-h-[88vh] flex-col overflow-y-auto rounded-3xl border border-[rgba(92,76,66,0.14)] bg-(--haelka-white-beige) shadow-[0_30px_70px_rgba(46,36,32,0.28)] focus:outline-none sm:flex-row"
+          >
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={messages.productModal.closeAriaLabel}
+              className="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[rgba(255,252,248,0.85)] text-(--haelka-ink) shadow-[0_8px_20px_rgba(92,76,66,0.16)] transition-colors duration-300 hover:text-(--haelka-ink-soft) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--haelka-peanut)"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                className="h-5 w-5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <path d="M6 6l12 12M18 6 6 18" />
+              </svg>
+            </button>
+
+            <div className="relative aspect-square w-full shrink-0 sm:w-1/2">
+              <Image
+                src={product.desktopImage}
+                alt={product.alt}
+                fill
+                className="object-cover object-center"
+                sizes="(max-width: 640px) 100vw, 50vw"
+              />
+            </div>
+
+            <div className="flex flex-1 flex-col gap-4 p-6 sm:p-8">
+              <span className="text-xs font-semibold uppercase tracking-[0.12em] text-(--haelka-ink-soft)">
+                {productCategories[product.category].title[language]}
+              </span>
+              <h2
+                id="product-modal-title"
+                className="font-serif text-3xl text-(--haelka-ink)"
+              >
+                {product.title}
+              </h2>
+              <p className="whitespace-pre-line text-base leading-relaxed text-(--haelka-ink-soft)">
+                {product.description}
+              </p>
+            </div>
+          </motion.div>
+        </motion.div>
+      ) : null}
+    </AnimatePresence>
+  );
+}

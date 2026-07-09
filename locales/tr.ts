@@ -68,11 +68,7 @@ export const tr: Messages = {
     },
     urunler: {
       title: "Ürünler",
-      paragraphs: [
-        "Turna kuşu, yeni başlangıçların, sürece güvenmenin, özgürlüğün ve bereketin simgesidir. ♥️",
-        "Gökyüzüyle yeryüzü arasında bir köprü gibi, kalbinden geçen her ne ise sessizce eşlik eder.",
-        "Ve usulca fısıldar: “Devam et”",
-      ],
+      paragraphs: ["El yapımı porselen ve seramik parçalarımız."],
     },
     basinda: {
       title: "Basında",
@@ -106,6 +102,9 @@ export const tr: Messages = {
   },
   backToTop: {
     ariaLabel: "Yukarı çık",
+  },
+  productModal: {
+    closeAriaLabel: "Kapat",
   },
   footer: {
     copyrightText: site.brand.name,

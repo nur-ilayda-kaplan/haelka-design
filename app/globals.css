@@ -65,7 +65,6 @@ body {
 body {
   background: var(--haelka-white-beige);
   color: var(--haelka-ink);
-  font-size: 3rem;
   line-height: 1.65;
   position: relative;
 }

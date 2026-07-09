@@ -1,13 +1,16 @@
 "use client";
 
+import { useState } from "react";
 import BackToTopButton from "@/components/BackToTopButton";
-import HomeProductCategoryCard from "@/components/HomeProductCategoryCard";
 import HeroSlideshow from "@/components/HeroSlideshow";
 import LandingTextSection from "@/components/LandingTextSection";
 import PressCard from "@/components/PressCard";
+import ProductCard from "@/components/ProductCard";
+import ProductModal from "@/components/ProductModal";
 import { useLanguage } from "@/components/LanguageProvider";
-import { site } from "@/data/site";
+import { products } from "@/data/products";
 import { typography } from "@/styles/typography";
+import type { Product } from "@/types/product";
 
 const SECTION_HEADING_CLASS = typography.sectionHeading;
 
@@ -19,10 +22,11 @@ const LANDING_SECTION_CLASS =
 const CONTACT_SECTION_CLASS =
   "py-20 lg:min-h-[50vh] lg:py-20 lg:flex lg:items-center";
 
-const HOME_PRODUCT_CATEGORIES = site.assets.homeCategories;
-
 export default function HomePageContent() {
   const { messages } = useLanguage();
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(
+    null,
+  );
 
   return (
     <main>
@@ -63,53 +67,50 @@ export default function HomePageContent() {
         title={messages.home.urunler.title}
         paragraphs={messages.home.urunler.paragraphs}
       >
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
-          {HOME_PRODUCT_CATEGORIES.map((category) => (
-            <HomeProductCategoryCard
-              key={category.title}
-              title={category.title}
-              imageSrc={category.imageSrc}
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:grid-cols-3">
+          {products.map((product) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              onSelect={setSelectedProduct}
             />
           ))}
         </div>
       </LandingTextSection>
 
-      <section
+      <LandingTextSection
         id="basinda"
-        className={`bg-(--haelka-neutral) ${LANDING_SECTION_CLASS}`}
+        backgroundClassName="bg-(--haelka-neutral)"
+        sectionClassName={LANDING_SECTION_CLASS}
+        headingClassName={SECTION_HEADING_CLASS}
+        bodyClassName={SECTION_BODY_CLASS}
+        title={messages.home.basinda.title}
+        paragraphs={[messages.home.basinda.intro]}
       >
-        <div className="mx-auto w-full max-w-4xl px-4">
-          <h2 className={SECTION_HEADING_CLASS}>
-            {messages.home.basinda.title}
-          </h2>
-          <div className={SECTION_BODY_CLASS}>
-            <p>{messages.home.basinda.intro}</p>
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
-              {messages.home.basinda.cards.map((card) => (
-                <PressCard
-                  key={`${card.publication}-${card.title}`}
-                  card={card}
-                />
-              ))}
-            </div>
-          </div>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
+          {messages.home.basinda.cards.map((card) => (
+            <PressCard
+              key={`${card.publication}-${card.title}`}
+              card={card}
+            />
+          ))}
         </div>
-      </section>
+      </LandingTextSection>
 
-      <section
+      <LandingTextSection
         id="iletisim"
-        className={`bg-(--haelka-cream) ${CONTACT_SECTION_CLASS}`}
-      >
-        <div className="mx-auto w-full max-w-4xl px-4">
-          <h2 className={SECTION_HEADING_CLASS}>
-            {messages.home.iletisim.title}
-          </h2>
-          <div className={typography.contactBody}>
-            <p className="leading-relaxed">{messages.home.iletisim.address}</p>
-            <p>{messages.home.iletisim.note}</p>
-          </div>
-        </div>
-      </section>
+        backgroundClassName="bg-(--haelka-cream)"
+        sectionClassName={CONTACT_SECTION_CLASS}
+        headingClassName={SECTION_HEADING_CLASS}
+        bodyClassName={typography.contactBody}
+        title={messages.home.iletisim.title}
+        paragraphs={[messages.home.iletisim.address, messages.home.iletisim.note]}
+      />
+
+      <ProductModal
+        product={selectedProduct}
+        onClose={() => setSelectedProduct(null)}
+      />
 
       <BackToTopButton />
     </main>

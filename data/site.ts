@@ -39,12 +39,8 @@ export const site = {
     },
     hero: {
       main: "/images/hero/hero.jpeg",
-      slides: ["/images/hero/8.jpeg"],
+      slides: ["/images/hero/8.jpeg", "/images/hero/hero.jpeg"],
     },
-    homeCategories: [
-      { title: "Katagori 1", imageSrc: "/images/hero/9.jpeg" },
-      { title: "Katagori 2", imageSrc: "/images/hero/10.jpeg" },
-    ],
   },
   media: {
     pressLinks: {
@@ -65,10 +61,6 @@ export const site = {
     heroCta: {
       tr: "HAELKA HİKAYESİ",
       en: "HAELKA STORY",
-    },
-    product: {
-      notFoundTitleTr: "Ürün bulunamadı",
-      backToProductsTr: "Ürünlere dön",
     },
     cta: {
       contact: {
@@ -94,26 +86,6 @@ export const site = {
     home: {
       title: "Hael’ka - Anasayfa",
       description: "Hael’ka porselen ve seramik marka tanıtım sitesi",
-    },
-    hakkimda: {
-      title: "Hael’ka - Hakkımda",
-      description: "Hande ve Hael’ka hakkında öz bilgi",
-    },
-    basinda: {
-      title: "Hael’ka - Basında",
-      description: "Hael’ka basında çıkmalı ve yayınlar",
-    },
-    iletisim: {
-      title: "Hael’ka - İletişim",
-      description: "Hael’ka ile bize ulaşın",
-    },
-    markaHikayesi: {
-      title: "Hael’ka - Marka Hikâyesi",
-      description: "Hael’ka marka hikâyesi ve felsefesi",
-    },
-    urunler: {
-      title: "Hael’ka - Ürünler",
-      description: "El yapımı seramik ve porselen ürünler",
     },
   },
 } as const satisfies SiteConfig;

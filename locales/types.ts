@@ -79,6 +79,9 @@ export type Messages = {
   backToTop: {
     ariaLabel: string;
   };
+  productModal: {
+    closeAriaLabel: string;
+  };
   footer: {
     copyrightText: string;
   };

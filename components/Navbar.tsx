@@ -118,7 +118,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`border-b border-[rgba(92,76,66,0.08)] hael backdrop-blur-xl transition-all duration-300 ${
+      className={`border-b border-[rgba(92,76,66,0.08)] bg-(--haelka-white-beige) backdrop-blur-xl transition-all duration-300 ${
         scrolled
           ? "border-[rgba(92,76,66,0.12)] shadow-[0_16px_36px_rgba(92,76,66,0.12)]"
           : "shadow-[0_8px_26px_rgba(92,76,66,0.06)]"
@@ -280,7 +280,7 @@ export default function Navbar() {
 
         <nav
           aria-label={messages.header.navigationLabel}
-          className="sticky top-0 z-50 border-t border-[rgba(92,76,66,0.1)] --haelka-white-beige backdrop-blur-xl"
+          className="sticky top-0 z-50 border-t border-[rgba(92,76,66,0.1)] bg-(--haelka-white-beige) backdrop-blur-xl"
         >
           <div className="mx-auto flex w-full max-w-384 items-center justify-center gap-11 px-8 py-4 text-[1.24rem] font-bold tracking-[0.02em] text-(--haelka-ink) xl:gap-35">
             {NAV_ITEMS.map((item) => (
@@ -288,21 +288,7 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={(event) => handleNavLinkClick(event, item.href)}
-                /*                 className="relative whitespace-nowrap transition-colors duration-300 hover:text-[rgba(92,76,66,0.74)]"
-                 */
-                className="relative whitespace-nowrap transition-colorsduration-300 after:absolute
-after:left-1/2
-after:-translate-x-1/2
-after:-bottom-1
-after:h-0.5
-after:w-0
-after:bg-current
-after:transition-all
-after:duration-500
-after:ease-out
-
-hover:after:w-full
-"
+                className="relative whitespace-nowrap transition-colors duration-300 hover:text-[rgba(92,76,66,0.74)] after:absolute after:left-1/2 after:-translate-x-1/2 after:-bottom-1 after:h-0.5 after:w-0 after:bg-current after:transition-all after:duration-500 after:ease-out hover:after:w-full"
               >
                 {messages.header.nav[item.key]}
               </Link>

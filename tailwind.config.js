@@ -17,8 +17,8 @@ module.exports = {
         clay: "var(--primary)",
       },
       fontFamily: {
-        serif: ["Merriweather", "serif"],
-        sans: ["Inter", "sans-serif"],
+        serif: ["var(--font-playfair-display)", "serif"],
+        sans: ["var(--font-inter)", "sans-serif"],
       },
     },
   },

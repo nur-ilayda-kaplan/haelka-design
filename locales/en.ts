@@ -68,11 +68,7 @@ export const en: Messages = {
     },
     urunler: {
       title: "Products",
-      paragraphs: [
-        "The crane symbolizes new beginnings, trust in the process, freedom, and abundance. ♥️",
-        "Like a bridge between sky and earth, it quietly accompanies whatever your heart carries.",
-        "And it gently whispers: “Keep going.”",
-      ],
+      paragraphs: ["Our handmade porcelain and ceramic pieces."],
     },
     basinda: {
       title: "Press",
@@ -105,6 +101,9 @@ export const en: Messages = {
   },
   backToTop: {
     ariaLabel: "Back to top",
+  },
+  productModal: {
+    closeAriaLabel: "Close",
   },
   footer: {
     copyrightText: site.brand.name,

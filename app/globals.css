@@ -42,6 +42,10 @@
   --color-hero-cta-bg: rgba(247, 241, 233, 0.65);
   --color-hero-cta-bg-hover: rgba(255, 255, 255, 0.78);
   --color-hero-cta-shadow-hover: rgba(92, 76, 66, 0.14);
+
+  /* Actual rendered header height, measured at runtime by Navbar; this is only
+     the pre-hydration fallback so the hero doesn't jump on first paint. */
+  --header-height: 6rem;
 }
 
 /* Theme architecture prepared for future client dark mode */

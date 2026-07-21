@@ -18,7 +18,7 @@ module.exports = {
       },
       fontFamily: {
         serif: ["var(--font-playfair-display)", "serif"],
-        sans: ["var(--font-inter)", "sans-serif"],
+        sans: ["var(--font-josefin-sans)", "sans-serif"],
       },
     },
   },

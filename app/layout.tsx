@@ -1,6 +1,6 @@
 import "./globals.css";
 import type { ReactNode } from "react";
-import { Dancing_Script, Inter, Playfair_Display } from "next/font/google";
+import { Dancing_Script, Josefin_Sans, Playfair_Display } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { LanguageProvider } from "@/components/LanguageProvider";
@@ -13,15 +13,16 @@ const dancingScript = Dancing_Script({
   display: "swap",
 });
 
-const playfairDisplay = Playfair_Display({
+const josefinSans = Josefin_Sans({
   subsets: ["latin"],
-  variable: "--font-playfair-display",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-josefin-sans",
   display: "swap",
 });
 
-const inter = Inter({
+const playfairDisplay = Playfair_Display({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-playfair-display",
   display: "swap",
 });
 
@@ -38,7 +39,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="tr"
-      className={`${dancingScript.variable} ${playfairDisplay.variable} ${inter.variable}`}
+      className={`${dancingScript.variable} ${josefinSans.variable} ${playfairDisplay.variable}`}
     >
       <body
         suppressHydrationWarning

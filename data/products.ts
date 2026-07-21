@@ -47,8 +47,8 @@ export const products: Product[] = [
     category: "collection",
     description:
       "Gündelik anlara eşlik eden, sıcak ve nötr tonlarda bir yüzey. Kusurlu mükemmelliğiyle masaya dinginlik katar.",
-    desktopImage: "/images/products/sakin-tabak.jpg",
-    mobileImage: "/images/products/sakin-tabak.jpg",
+    desktopImage: "/images/products/3.png",
+    mobileImage: "/images/products/3.png",
     alt: "Sakin Tabak ürünü",
     featured: false,
   },

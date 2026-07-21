@@ -39,7 +39,7 @@ export const site = {
     },
     hero: {
       main: "/images/hero/hero.jpeg",
-      slides: ["/images/hero/8.jpeg", "/images/hero/hero.jpeg"],
+      slides: ["/images/hero/9.png", "/images/hero/4.png"],
     },
   },
   media: {

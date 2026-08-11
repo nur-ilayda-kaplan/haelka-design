@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
+import ProductImageSlider from "@/components/ProductImageSlider";
 import { useLanguage } from "@/components/LanguageProvider";
 import { productCategories } from "@/data/products";
 import type { Product } from "@/types/product";
@@ -104,15 +104,11 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
               </svg>
             </button>
 
-            <div className="relative aspect-square w-full shrink-0 sm:w-1/2">
-              <Image
-                src={product.desktopImage}
-                alt={product.alt}
-                fill
-                className="object-cover object-center"
-                sizes="(max-width: 640px) 100vw, 50vw"
-              />
-            </div>
+            <ProductImageSlider
+              key={product.id}
+              images={product.images}
+              alt={product.alt}
+            />
 
             <div className="flex flex-1 flex-col gap-4 p-6 sm:p-8">
               <span className="text-xs font-semibold uppercase tracking-[0.12em] text-(--haelka-ink-soft)">

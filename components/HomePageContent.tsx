@@ -8,7 +8,6 @@ import PressCard from "@/components/PressCard";
 import ProductCard from "@/components/ProductCard";
 import ProductModal from "@/components/ProductModal";
 import { useLanguage } from "@/components/LanguageProvider";
-import { products } from "@/data/products";
 import { typography } from "@/styles/typography";
 import type { Product } from "@/types/product";
 
@@ -22,7 +21,11 @@ const LANDING_SECTION_CLASS =
 const CONTACT_SECTION_CLASS =
   "py-20 lg:min-h-[50vh] lg:py-20 lg:flex lg:items-center";
 
-export default function HomePageContent() {
+type HomePageContentProps = {
+  products: Product[];
+};
+
+export default function HomePageContent({ products }: HomePageContentProps) {
   const { messages } = useLanguage();
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(
     null,
@@ -67,7 +70,7 @@ export default function HomePageContent() {
         title={messages.home.urunler.title}
         paragraphs={messages.home.urunler.paragraphs}
       >
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:grid-cols-4 lg:gap-5">
           {products.map((product) => (
             <ProductCard
               key={product.id}

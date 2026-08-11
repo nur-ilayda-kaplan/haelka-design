@@ -8,7 +8,6 @@ export type Product = {
   category: ProductCategoryKey;
   desktopImage: string;
   mobileImage: string;
+  images: string[];
   alt: string;
-  featured: boolean;
-  price?: string;
 };

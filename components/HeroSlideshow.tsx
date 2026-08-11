@@ -65,7 +65,7 @@ export default function HeroSlideshow() {
           onClick={goToNextSlide}
         />
 
-        <div className="relative z-30 mx-auto w-full max-w-480 px-8 py-[clamp(1.25rem,5vh,3rem)] sm:px-12 lg:px-24 lg:py-[clamp(1.25rem,6vh,5rem)]">
+        <div className="pointer-events-none relative z-30 mx-auto w-full max-w-480 px-8 py-[clamp(1.25rem,5vh,3rem)] sm:px-12 lg:px-24 lg:py-[clamp(1.25rem,6vh,5rem)]">
           {" "}
           <h1 className="max-w-md text-[2.56rem] font-serif leading-[1.14] text-(--color-hero-control-text) sm:text-[3.05rem] md:text-[4.05rem]">
             {messages.hero.title}
@@ -77,7 +77,7 @@ export default function HeroSlideshow() {
           </div>
           <Link
             href="/#marka-hikayesi"
-            className="mt-[clamp(0.75rem,3.5vh,2rem)] inline-flex w-fit items-center gap-2 rounded-full border-[1.6px] border-(--color-hero-cta-border) bg-(--color-hero-cta-bg) px-5 py-2.5 text-[0.86rem] font-semibold tracking-[0.09em] text-(--color-hero-cta-text) transition-all duration-300 hover:bg-(--color-hero-cta-bg-hover) hover:shadow-[0_8px_20px_var(--color-hero-cta-shadow-hover)] sm:text-[0.94rem] md:gap-3 md:px-8 md:py-3.5 md:text-[1.02rem] lg:mt-[clamp(1rem,4vh,3rem)]"
+            className="pointer-events-auto mt-[clamp(0.75rem,3.5vh,2rem)] inline-flex w-fit items-center gap-2 rounded-full border-[1.6px] border-(--color-hero-cta-border) bg-(--color-hero-cta-bg) px-5 py-2.5 text-[0.86rem] font-semibold tracking-[0.09em] text-(--color-hero-cta-text) transition-all duration-300 hover:bg-(--color-hero-cta-bg-hover) hover:shadow-[0_8px_20px_var(--color-hero-cta-shadow-hover)] sm:text-[0.94rem] md:gap-3 md:px-8 md:py-3.5 md:text-[1.02rem] lg:mt-[clamp(1rem,4vh,3rem)]"
           >
             {messages.hero.ctaLabel}
             <span aria-hidden="true">→</span>

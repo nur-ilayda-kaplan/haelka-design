@@ -1,6 +1,7 @@
 import HomePageContent from "@/components/HomePageContent";
 import { site } from "@/data/site";
 import { buildPageMetadata } from "@/lib/seo";
+import { getProducts } from "@/lib/products";
 
 export const metadata = {
   ...buildPageMetadata({
@@ -10,6 +11,12 @@ export const metadata = {
   }),
 };
 
-export default function HomePage() {
-  return <HomePageContent />;
+// Product data can change from the /admin panel at any time; a long
+// revalidate window is fine because admin writes call revalidatePath("/")
+// right away, so this only matters as a fallback cache lifetime.
+export const revalidate = 3600;
+
+export default async function HomePage() {
+  const products = await getProducts();
+  return <HomePageContent products={products} />;
 }

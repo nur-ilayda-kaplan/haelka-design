@@ -1,8 +1,7 @@
 import "./globals.css";
 import type { ReactNode } from "react";
 import { Dancing_Script, Josefin_Sans, Playfair_Display } from "next/font/google";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import SiteChrome from "@/components/SiteChrome";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { site } from "@/data/site";
 import { buildPageMetadata } from "@/lib/seo";
@@ -46,9 +45,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         className="site-texture bg-ivory text-warmGray-800 font-sans antialiased"
       >
         <LanguageProvider>
-          <Navbar />
-          {children}
-          <Footer />
+          <SiteChrome>{children}</SiteChrome>
         </LanguageProvider>
       </body>
     </html>

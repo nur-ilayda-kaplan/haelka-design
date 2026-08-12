@@ -12,6 +12,7 @@ type LandingTextSectionProps = {
   title: string;
   paragraphs: string[];
   children?: ReactNode;
+  containerClassName?: string;
 };
 
 export default function LandingTextSection({
@@ -23,11 +24,12 @@ export default function LandingTextSection({
   title,
   paragraphs,
   children,
+  containerClassName = "max-w-4xl",
 }: LandingTextSectionProps) {
   return (
     <section id={id} className={`${backgroundClassName} ${sectionClassName}`}>
       <motion.div
-        className="mx-auto w-full max-w-4xl px-4"
+        className={`mx-auto w-full px-4 ${containerClassName}`}
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}

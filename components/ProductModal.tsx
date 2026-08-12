@@ -83,7 +83,7 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 12 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="relative flex w-full max-w-2xl max-h-[88vh] flex-col overflow-y-auto rounded-3xl border border-[rgba(92,76,66,0.14)] bg-(--haelka-white-beige) shadow-[0_30px_70px_rgba(46,36,32,0.28)] focus:outline-none sm:flex-row"
+            className="relative flex w-full max-w-2xl max-h-[88vh] flex-col overflow-y-auto rounded-3xl border border-[rgba(92,76,66,0.14)] bg-(--haelka-white-beige) shadow-[0_30px_70px_rgba(46,36,32,0.28)] focus:outline-none sm:max-h-[90vh] sm:flex-row sm:overflow-hidden lg:max-w-6xl"
           >
             <button
               type="button"
@@ -110,17 +110,17 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
               alt={product.alt}
             />
 
-            <div className="flex flex-1 flex-col gap-4 p-6 sm:p-8">
+            <div className="flex flex-1 flex-col gap-4 p-6 sm:h-full sm:gap-5 sm:overflow-y-auto sm:p-8 lg:gap-6 lg:p-10">
               <span className="text-xs font-semibold uppercase tracking-[0.12em] text-(--haelka-ink-soft)">
                 {productCategories[product.category].title[language]}
               </span>
               <h2
                 id="product-modal-title"
-                className="font-serif text-3xl text-(--haelka-ink)"
+                className="font-serif text-3xl text-(--haelka-ink) lg:text-4xl"
               >
                 {product.title}
               </h2>
-              <p className="whitespace-pre-line text-base leading-relaxed text-(--haelka-ink-soft)">
+              <p className="whitespace-pre-line text-base leading-relaxed text-(--haelka-ink-soft) lg:text-lg lg:leading-loose">
                 {product.description}
               </p>
             </div>

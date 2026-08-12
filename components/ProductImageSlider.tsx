@@ -44,7 +44,7 @@ export default function ProductImageSlider({
   }, [hasMultipleImages]);
 
   return (
-    <div className="relative aspect-square w-full shrink-0 overflow-hidden sm:w-1/2">
+    <div className="relative aspect-3/4 max-h-[90vh] w-full shrink-0 overflow-hidden sm:w-1/2">
       {images.map((src, index) => (
         <Image
           key={src}

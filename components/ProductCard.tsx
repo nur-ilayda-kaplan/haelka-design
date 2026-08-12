@@ -41,10 +41,10 @@ export default function ProductCard({ product, onSelect }: ProductCardProps) {
       tabIndex={0}
       onClick={() => onSelect(product)}
       onKeyDown={handleKeyDown}
-      className="group block w-full cursor-pointer text-left focus:outline-none"
+      className="group flex h-full w-full cursor-pointer flex-col text-left focus:outline-none"
     >
-      <article className="overflow-hidden rounded-2xl border border-[rgba(92,76,66,0.12)] bg-[rgba(248,245,238,0.7)] shadow-[0_16px_38px_rgba(92,76,66,0.12)] transition-all duration-300 group-hover:shadow-[0_22px_46px_rgba(92,76,66,0.16)] group-focus-visible:ring-2 group-focus-visible:ring-(--haelka-peanut)">
-        <div className="relative aspect-square overflow-hidden">
+      <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-[rgba(92,76,66,0.12)] bg-[rgba(248,245,238,0.7)] shadow-[0_16px_38px_rgba(92,76,66,0.12)] transition-all duration-300 group-hover:shadow-[0_22px_46px_rgba(92,76,66,0.16)] group-focus-visible:ring-2 group-focus-visible:ring-(--haelka-peanut)">
+        <div className="relative aspect-square overflow-hidden lg:aspect-4/5">
           {images.map((src, index) => (
             <Image
               key={src}
@@ -58,7 +58,7 @@ export default function ProductCard({ product, onSelect }: ProductCardProps) {
                   ? "opacity-100"
                   : "pointer-events-none opacity-0"
               }`}
-              sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 23vw"
+              sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 300px"
             />
           ))}
 
@@ -80,11 +80,11 @@ export default function ProductCard({ product, onSelect }: ProductCardProps) {
             </>
           ) : null}
         </div>
-        <div className="p-5">
-          <h3 className="font-serif text-xl text-(--haelka-ink) group-hover:opacity-90">
+        <div className="flex flex-1 flex-col p-5 lg:p-7">
+          <h3 className="font-serif text-xl text-(--haelka-ink) group-hover:opacity-90 lg:text-2xl">
             {product.title}
           </h3>
-          <p className="mt-2 text-base text-(--haelka-ink-soft) line-clamp-3 whitespace-pre-line">
+          <p className="mt-2 flex-1 text-base text-(--haelka-ink-soft) line-clamp-3 whitespace-pre-line lg:mt-3 lg:line-clamp-4 lg:text-[1.05rem] lg:leading-relaxed">
             {product.description}
           </p>
         </div>

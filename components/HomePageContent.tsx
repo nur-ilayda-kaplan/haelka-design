@@ -69,8 +69,9 @@ export default function HomePageContent({ products }: HomePageContentProps) {
         bodyClassName={SECTION_BODY_CLASS}
         title={messages.home.urunler.title}
         paragraphs={messages.home.urunler.paragraphs}
+        containerClassName="max-w-4xl lg:max-w-6xl"
       >
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:grid-cols-4 lg:gap-5">
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:grid-cols-4 lg:auto-rows-fr lg:gap-8">
           {products.map((product) => (
             <ProductCard
               key={product.id}

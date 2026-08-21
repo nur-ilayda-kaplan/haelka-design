@@ -283,11 +283,11 @@ export default function Navbar() {
               <Image
                 src={site.assets.logo.primary}
                 alt={messages.header.logoAlt}
-                width={150}
-                height={50}
+                width={180}
+                height={60}
                 loading="lazy"
-                sizes="150px"
-                className="h-auto w-34 sm:w-[9.4rem]"
+                sizes="(min-width: 640px) 176px, 160px"
+                className="h-auto w-40 sm:w-44"
               />
             </Link>
 

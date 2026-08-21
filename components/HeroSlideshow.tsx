@@ -77,13 +77,13 @@ export default function HeroSlideshow() {
           onClick={goToNextSlide}
         />
 
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-30 mx-auto w-full max-w-480 px-6 pt-[clamp(0.75rem,3vh,1.25rem)] pb-[clamp(1.25rem,5vh,3rem)] sm:px-12 lg:relative lg:px-24 lg:py-[clamp(1.25rem,6vh,5rem)]">
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-30 mx-auto w-full max-w-480 px-4 pt-[clamp(0.5rem,1.5vh,0.75rem)] pb-[clamp(1.25rem,5vh,3rem)] sm:px-8 lg:relative lg:px-24 lg:py-[clamp(1.25rem,6vh,5rem)]">
           {" "}
-          <h1 className="max-w-md text-[1.9rem] font-serif font-light leading-[1.2] text-(--color-hero-control-text) sm:text-[2rem] md:text-[2.3rem] lg:leading-[1.15] lg:text-[3.2rem]">
+          <h1 className="max-w-md text-[1.5rem] font-serif font-light leading-[1.15] text-(--color-hero-control-text) sm:text-[1.7rem] md:text-[2rem] lg:text-[3.2rem]">
             {messages.hero.title}
           </h1>
           <div
-            className={`mt-5 space-y-1.5 text-[1.15rem] leading-[1.4] text-(--color-hero-body-text) md:mt-[clamp(0.75rem,3vh,1.5rem)] md:text-[1.35rem] md:leading-[1.35]`}
+            className={`mt-2 space-y-1.5 text-[0.9rem] leading-[1.3] text-(--color-hero-body-text) sm:text-[0.95rem] md:mt-[clamp(0.5rem,2vh,1rem)] md:text-[1.1rem] md:leading-[1.25]`}
           >
             {messages.hero.bodyLines.map((line) => (
               <p key={line}>{line}</p>
@@ -91,7 +91,7 @@ export default function HeroSlideshow() {
           </div>
           <Link
             href="/#marka-hikayesi"
-            className="pointer-events-auto mt-[clamp(0.75rem,3vh,1.5rem)] inline-flex w-fit items-center gap-2 rounded-full border-[1.6px] border-(--color-hero-cta-border) bg-(--color-hero-cta-bg) px-6 py-3 text-[0.92rem] font-semibold tracking-[0.09em] text-(--color-hero-cta-text) transition-all duration-300 hover:bg-(--color-hero-cta-bg-hover) hover:shadow-[0_8px_20px_var(--color-hero-cta-shadow-hover)] md:gap-2.5 md:px-7 md:py-3 md:text-[0.92rem] lg:mt-[clamp(0.75rem,3vh,2rem)]"
+            className="pointer-events-auto mt-[clamp(0.5rem,2vh,1rem)] inline-flex w-fit items-center gap-1.5 rounded-full border-[1.6px] border-(--color-hero-cta-border) bg-(--color-hero-cta-bg) px-5 py-2.5 text-[0.8rem] font-semibold tracking-[0.09em] text-(--color-hero-cta-text) transition-all duration-300 hover:bg-(--color-hero-cta-bg-hover) hover:shadow-[0_8px_20px_var(--color-hero-cta-shadow-hover)] md:gap-2 md:px-6 md:py-2.5 md:text-[0.85rem] lg:mt-[clamp(0.75rem,3vh,2rem)]"
           >
             {messages.hero.ctaLabel}
             <span aria-hidden="true">→</span>

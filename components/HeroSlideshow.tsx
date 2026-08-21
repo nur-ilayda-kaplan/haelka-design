@@ -77,7 +77,7 @@ export default function HeroSlideshow() {
           onClick={goToNextSlide}
         />
 
-        <div className="pointer-events-none relative z-30 mx-auto w-full max-w-480 px-8 py-[clamp(1.25rem,5vh,3rem)] sm:px-12 lg:px-24 lg:py-[clamp(1.25rem,6vh,5rem)]">
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-30 mx-auto w-full max-w-480 px-6 pt-[clamp(0.75rem,3vh,1.25rem)] pb-[clamp(1.25rem,5vh,3rem)] sm:px-12 lg:relative lg:px-24 lg:py-[clamp(1.25rem,6vh,5rem)]">
           {" "}
           <h1 className="max-w-md text-[2.56rem] font-serif leading-[1.14] text-(--color-hero-control-text) sm:text-[3.05rem] md:text-[4.05rem]">
             {messages.hero.title}

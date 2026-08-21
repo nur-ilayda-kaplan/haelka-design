@@ -31,9 +31,9 @@
   --haelka-ink: var(--color-text);
   --haelka-ink-soft: var(--muted);
 
-  --color-hero-control-text: #2e2420;
+  --color-hero-control-text: #2e2e2e;
   --color-hero-control-ring: #8c6d5e;
-  --color-hero-body-text: #3b2f2a;
+  --color-hero-body-text: #3a3a3a;
   --color-hero-cta-text: #2f2521;
   --color-site-header-bg: rgba(250, 248, 245, 0.8);
   --color-hero-control-border: rgba(46, 36, 32, 0.35);

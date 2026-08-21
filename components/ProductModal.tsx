@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import ProductImageSlider from "@/components/ProductImageSlider";
 import { useLanguage } from "@/components/LanguageProvider";
 import { productCategories } from "@/data/products";
+import { typography } from "@/styles/typography";
 import type { Product } from "@/types/product";
 
 type ProductModalProps = {
@@ -111,7 +112,7 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
             />
 
             <div className="flex flex-1 flex-col gap-4 p-6 sm:h-full sm:gap-5 sm:overflow-y-auto sm:p-8 lg:gap-6 lg:p-10">
-              <span className="text-xs font-semibold uppercase tracking-[0.12em] text-(--haelka-ink-soft)">
+              <span className={`text-(--haelka-ink-soft) ${typography.eyebrow}`}>
                 {productCategories[product.category].title[language]}
               </span>
               <h2

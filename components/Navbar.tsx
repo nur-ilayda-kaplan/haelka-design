@@ -10,6 +10,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
 import { site } from "@/data/site";
+import { typography } from "@/styles/typography";
 import type { Language, NavKey } from "@/locales/types";
 
 const NAV_ITEMS = [
@@ -312,7 +313,9 @@ export default function Navbar() {
             aria-label={messages.header.navigationLabel}
             className="sticky top-0 z-50 border-t border-[rgba(92,76,66,0.1)] bg-(--haelka-white-beige) backdrop-blur-xl"
           >
-            <div className="mx-auto flex w-full max-w-384 items-center justify-center gap-11 px-8 py-1.5 text-[1.05rem] font-bold tracking-[0.02em] text-(--haelka-ink) xl:gap-35 xl:text-[1.15rem]">
+            <div
+              className={`mx-auto flex w-full max-w-384 items-center justify-center gap-11 px-8 py-1.5 text-(--haelka-ink) xl:gap-35 ${typography.navLink}`}
+            >
               {NAV_ITEMS.map((item) => (
                 <Link
                   key={item.href}
@@ -405,14 +408,14 @@ export default function Navbar() {
           </div>
 
           <div className="mx-auto flex w-full max-w-384 items-center gap-3 px-6 pb-2 sm:gap-4 sm:px-8">
-            <span className="h-px flex-1 bg-(--color-accent)" />
+            <span className="h-[1.2px] flex-1 bg-(--color-accent)" />
             <p
-              className="whitespace-nowrap text-[0.9rem] leading-none text-(--color-accent) sm:text-[1.05rem]"
+              className="whitespace-nowrap text-[1.2rem] leading-none text-(--color-accent) sm:text-[1.45rem]"
               style={{ fontFamily: "var(--font-dancing-script)" }}
             >
               {messages.hero.slogan}
             </p>
-            <span className="h-px flex-1 bg-(--color-accent)" />
+            <span className="h-[1.2px] flex-1 bg-(--color-accent)" />
           </div>
         </div>
       </header>
@@ -522,7 +525,7 @@ function MobileNavDrawer({
               key={item.href}
               href={item.href}
               onClick={(event) => handleNavLinkClick(event, item.href, true)}
-              className="rounded-lg border-b border-[rgba(92,76,66,0.08)] px-2 py-3 font-serif text-xl text-(--haelka-ink) transition-all duration-300 last:border-b-0 hover:bg-[rgba(201,178,162,0.16)] hover:text-(--haelka-ink-soft) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--haelka-peanut) focus-visible:ring-offset-2"
+              className={`rounded-lg border-b border-[rgba(92,76,66,0.08)] px-2 py-3 text-(--haelka-ink) transition-all duration-300 last:border-b-0 hover:bg-[rgba(201,178,162,0.16)] hover:text-(--haelka-ink-soft) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--haelka-peanut) focus-visible:ring-offset-2 ${typography.navLink}`}
             >
               {messages.header.nav[item.key]}
             </Link>

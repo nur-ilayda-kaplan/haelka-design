@@ -1,10 +1,13 @@
+import { typography } from "@/styles/typography";
 import type { PressCardMessage } from "@/locales/types";
 
 export default function PressCard({ card }: { card: PressCardMessage }) {
   return (
     <article className="w-full overflow-hidden rounded-3xl border border-[rgba(92,76,66,0.12)] bg-[rgba(248,245,238,0.78)] p-6 shadow-[0_16px_38px_rgba(92,76,66,0.12)] backdrop-blur-sm transition-all duration-300 hover:shadow-[0_22px_46px_rgba(92,76,66,0.16)] md:p-8">
       <div className="mb-4 flex items-start justify-between gap-4">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(92,76,66,0.14)] bg-[rgba(255,255,255,0.42)] px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-(--haelka-ink-soft)">
+        <div
+          className={`inline-flex items-center gap-2 rounded-full border border-[rgba(92,76,66,0.14)] bg-[rgba(255,255,255,0.42)] px-3 py-1 text-(--haelka-ink-soft) ${typography.eyebrow}`}
+        >
           <svg
             viewBox="0 0 24 24"
             className="h-4 w-4"

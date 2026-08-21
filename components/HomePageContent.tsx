@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import BackToTopButton from "@/components/BackToTopButton";
 import HeroSlideshow from "@/components/HeroSlideshow";
 import LandingTextSection from "@/components/LandingTextSection";
@@ -11,6 +12,7 @@ import ProductModal from "@/components/ProductModal";
 import { useLanguage } from "@/components/LanguageProvider";
 import { site } from "@/data/site";
 import { typography } from "@/styles/typography";
+import { useReveal } from "@/lib/scrollReveal";
 import type { Product } from "@/types/product";
 
 const SECTION_HEADING_CLASS = typography.sectionHeading;
@@ -34,6 +36,7 @@ type HomePageContentProps = {
 
 export default function HomePageContent({ products }: HomePageContentProps) {
   const { messages } = useLanguage();
+  const { container, item } = useReveal();
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(
     null,
   );
@@ -92,15 +95,19 @@ export default function HomePageContent({ products }: HomePageContentProps) {
         paragraphs={messages.home.urunler.paragraphs}
         containerClassName="max-w-4xl lg:max-w-6xl"
       >
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:grid-cols-4 lg:auto-rows-fr lg:gap-8">
+        <motion.div
+          className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:grid-cols-4 lg:auto-rows-fr lg:gap-8"
+          variants={container}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-60px" }}
+        >
           {products.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              onSelect={setSelectedProduct}
-            />
+            <motion.div key={product.id} variants={item}>
+              <ProductCard product={product} onSelect={setSelectedProduct} />
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </LandingTextSection>
 
       <LandingTextSection
@@ -112,14 +119,19 @@ export default function HomePageContent({ products }: HomePageContentProps) {
         title={messages.home.basinda.title}
         paragraphs={[messages.home.basinda.intro]}
       >
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
+        <motion.div
+          className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6"
+          variants={container}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-60px" }}
+        >
           {messages.home.basinda.cards.map((card) => (
-            <PressCard
-              key={`${card.publication}-${card.title}`}
-              card={card}
-            />
+            <motion.div key={`${card.publication}-${card.title}`} variants={item}>
+              <PressCard card={card} />
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </LandingTextSection>
 
       <LandingTextSection

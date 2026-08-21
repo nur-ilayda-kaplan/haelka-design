@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { motion } from "framer-motion";
+import { useReveal } from "@/lib/scrollReveal";
 
 type LandingTextSectionProps = {
   id: string;
@@ -30,15 +31,19 @@ export default function LandingTextSection({
   media,
   mediaPosition = "right",
 }: LandingTextSectionProps) {
+  const { container, item } = useReveal();
+
   const textColumn = (
     <div>
-      <h2 className={headingClassName}>{title}</h2>
-      <div className={bodyClassName}>
+      <motion.h2 className={headingClassName} variants={item}>
+        {title}
+      </motion.h2>
+      <motion.div className={bodyClassName} variants={item}>
         {paragraphs.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
         {children}
-      </div>
+      </motion.div>
     </div>
   );
 
@@ -46,16 +51,20 @@ export default function LandingTextSection({
     <section id={id} className={`${backgroundClassName} ${sectionClassName}`}>
       <motion.div
         className={`mx-auto w-full px-4 ${containerClassName}`}
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        variants={container}
+        initial="hidden"
+        whileInView="visible"
         viewport={{ once: true, margin: "-80px" }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       >
         {media ? (
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-14">
-            {mediaPosition === "left" ? media : null}
+            {mediaPosition === "left" ? (
+              <motion.div variants={item}>{media}</motion.div>
+            ) : null}
             {textColumn}
-            {mediaPosition === "right" ? media : null}
+            {mediaPosition === "right" ? (
+              <motion.div variants={item}>{media}</motion.div>
+            ) : null}
           </div>
         ) : (
           textColumn

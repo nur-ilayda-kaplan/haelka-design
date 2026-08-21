@@ -56,6 +56,7 @@ export type Messages = {
     hakkimda: {
       title: string;
       paragraphs: string[];
+      imageAlt: string;
     };
     markaHikayesi: {
       title: string;

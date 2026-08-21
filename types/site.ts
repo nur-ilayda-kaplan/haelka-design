@@ -33,6 +33,7 @@ export type SiteConfig = {
       main: string;
       slides: { desktop: string; mobile: string }[];
     };
+    about: { image: string };
   };
   media: {
     pressLinks: { mag: string; milliyet: string };

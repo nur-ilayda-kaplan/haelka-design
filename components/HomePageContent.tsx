@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import BackToTopButton from "@/components/BackToTopButton";
 import HeroSlideshow from "@/components/HeroSlideshow";
 import LandingTextSection from "@/components/LandingTextSection";
@@ -8,12 +9,18 @@ import PressCard from "@/components/PressCard";
 import ProductCard from "@/components/ProductCard";
 import ProductModal from "@/components/ProductModal";
 import { useLanguage } from "@/components/LanguageProvider";
+import { site } from "@/data/site";
 import { typography } from "@/styles/typography";
 import type { Product } from "@/types/product";
 
 const SECTION_HEADING_CLASS = typography.sectionHeading;
 
 const SECTION_BODY_CLASS = typography.sectionBody;
+
+// "Hakkımda" paragraphs are matched to the hero body text's size/line-height
+// scale (see styles/typography.ts) instead of the other sections' body
+// style; max-w-2xl keeps its longer paragraphs from stretching too wide.
+const HAKKIMDA_BODY_CLASS = `max-w-2xl text-(--haelka-ink-soft) ${typography.heroBody}`;
 
 const LANDING_SECTION_CLASS =
   "py-20 lg:min-h-screen lg:py-24 lg:flex lg:items-center";
@@ -46,9 +53,23 @@ export default function HomePageContent({ products }: HomePageContentProps) {
         backgroundClassName="bg-(--haelka-white-beige)"
         sectionClassName={LANDING_SECTION_CLASS}
         headingClassName={SECTION_HEADING_CLASS}
-        bodyClassName={SECTION_BODY_CLASS}
+        bodyClassName={HAKKIMDA_BODY_CLASS}
         title={messages.home.hakkimda.title}
         paragraphs={messages.home.hakkimda.paragraphs}
+        containerClassName="max-w-5xl"
+        mediaPosition="left"
+        media={
+          <div className="relative mx-auto aspect-[941/1491] w-full max-w-sm overflow-hidden rounded-2xl border border-[rgba(92,76,66,0.12)] shadow-[0_16px_38px_rgba(92,76,66,0.12)] lg:max-w-none">
+            <Image
+              src={site.assets.about.image}
+              alt={messages.home.hakkimda.imageAlt}
+              fill
+              loading="lazy"
+              sizes="(max-width: 1024px) 384px, 50vw"
+              className="object-cover object-[50%_20%]"
+            />
+          </div>
+        }
       />
 
       <LandingTextSection

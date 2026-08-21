@@ -13,6 +13,8 @@ type LandingTextSectionProps = {
   paragraphs: string[];
   children?: ReactNode;
   containerClassName?: string;
+  media?: ReactNode;
+  mediaPosition?: "left" | "right";
 };
 
 export default function LandingTextSection({
@@ -25,7 +27,21 @@ export default function LandingTextSection({
   paragraphs,
   children,
   containerClassName = "max-w-4xl",
+  media,
+  mediaPosition = "right",
 }: LandingTextSectionProps) {
+  const textColumn = (
+    <div>
+      <h2 className={headingClassName}>{title}</h2>
+      <div className={bodyClassName}>
+        {paragraphs.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+        {children}
+      </div>
+    </div>
+  );
+
   return (
     <section id={id} className={`${backgroundClassName} ${sectionClassName}`}>
       <motion.div
@@ -35,13 +51,15 @@ export default function LandingTextSection({
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       >
-        <h2 className={headingClassName}>{title}</h2>
-        <div className={bodyClassName}>
-          {paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-          {children}
-        </div>
+        {media ? (
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-14">
+            {mediaPosition === "left" ? media : null}
+            {textColumn}
+            {mediaPosition === "right" ? media : null}
+          </div>
+        ) : (
+          textColumn
+        )}
       </motion.div>
     </section>
   );

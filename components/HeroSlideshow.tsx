@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
 import SlideshowNavButton from "@/components/SlideshowNavButton";
 import { site } from "@/data/site";
+import { typography } from "@/styles/typography";
 
 const HERO_SLIDES = site.assets.hero.slides;
 
@@ -82,7 +83,9 @@ export default function HeroSlideshow() {
           <h1 className="max-w-md text-[1.65rem] font-serif leading-[1.15] text-(--color-hero-control-text) sm:text-[2rem] md:text-[2.5rem] lg:text-[3.2rem]">
             {messages.hero.title}
           </h1>
-          <div className="mt-3 space-y-1.5 text-[0.92rem] leading-[1.4] text-(--color-hero-body-text) sm:text-[1.15rem] md:mt-[clamp(0.75rem,3vh,1.5rem)] md:text-[1.35rem] md:leading-[1.35]">
+          <div
+            className={`mt-3 text-(--color-hero-body-text) md:mt-[clamp(0.75rem,3vh,1.5rem)] ${typography.heroBody}`}
+          >
             {messages.hero.bodyLines.map((line) => (
               <p key={line}>{line}</p>
             ))}

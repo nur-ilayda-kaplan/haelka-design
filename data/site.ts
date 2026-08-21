@@ -44,6 +44,9 @@ export const site = {
         { desktop: "/images/hero/4.png", mobile: "/images/hero/Responsive_1.png" },
       ],
     },
+    about: {
+      image: "/images/hero/hakkımda.jpeg",
+    },
   },
   media: {
     pressLinks: {

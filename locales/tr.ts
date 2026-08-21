@@ -57,6 +57,7 @@ export const tr: Messages = {
         "Bugün Antalya Konyaaltı'ndaki atölyemde her parçayı tek tek elde üretiyorum. Bazen bir sembolden, bazen bir cümleden, bazen doğadan ya da hayatın içindeki küçük bir karşılaşmadan ilham alıyorum.",
         "Benim için porselen yalnızca kullanılan bir obje değil; hayatımıza eşlik eden, anıları saklayan ve bazen bize unuttuğumuz bir şeyi yeniden hatırlatan sessiz bir anlatıcı.",
       ],
+      imageAlt: `${site.person.founderFirstName} atölyesinde`,
     },
     markaHikayesi: {
       title: "Marka Hikâyesi",

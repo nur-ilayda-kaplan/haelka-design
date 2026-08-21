@@ -10,4 +10,9 @@ export const typography = {
   // Eyebrow/badge label used above card titles (product category, press
   // publication tag).
   eyebrow: "text-xs font-semibold uppercase tracking-[0.12em]",
+  // Shared by the hero body lines ("Seni hatırlatır...") and the
+  // "Hakkımda" paragraphs so both read at the same size/line-height at
+  // every breakpoint.
+  heroBody:
+    "space-y-1.5 text-[0.92rem] leading-[1.4] sm:text-[1.15rem] md:text-[1.35rem] md:leading-[1.35]",
 } as const;

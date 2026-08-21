@@ -57,6 +57,7 @@ export const en: Messages = {
         "Today, in my studio in Konyaaltı, Antalya, I make every piece by hand, one at a time. My inspiration comes from many places — sometimes a symbol, sometimes a sentence, sometimes nature, or a small encounter within everyday life.",
         "For me, porcelain is more than an object to use; it's a quiet storyteller that accompanies our lives, holds onto memories, and sometimes reminds us of something we'd forgotten.",
       ],
+      imageAlt: `${site.person.founderFirstName} in her studio`,
     },
     markaHikayesi: {
       title: "Brand Story",

@@ -34,8 +34,6 @@ type Messages = ReturnType<typeof useLanguage>["messages"];
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [instagramOpen, setInstagramOpen] = useState(false);
-  const instagramMenuRef = useRef<HTMLDivElement | null>(null);
   const headerRef = useRef<HTMLElement | null>(null);
   const { language, setLanguage, messages } = useLanguage();
 
@@ -116,34 +114,14 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    const onPointerDown = (event: MouseEvent | TouchEvent) => {
-      const target = event.target as Node | null;
-
-      if (!instagramMenuRef.current || !target) {
-        return;
-      }
-
-      if (!instagramMenuRef.current.contains(target)) {
-        setInstagramOpen(false);
-      }
-    };
-
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setInstagramOpen(false);
         setMobileMenuOpen(false);
       }
     };
 
-    document.addEventListener("mousedown", onPointerDown);
-    document.addEventListener("touchstart", onPointerDown, { passive: true });
     window.addEventListener("keydown", onKeyDown);
-
-    return () => {
-      document.removeEventListener("mousedown", onPointerDown);
-      document.removeEventListener("touchstart", onPointerDown);
-      window.removeEventListener("keydown", onKeyDown);
-    };
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
   return (
@@ -196,77 +174,13 @@ export default function Navbar() {
               </Link>
 
               <div className="flex items-center justify-end gap-5 text-[1.05rem] font-bold tracking-[0.02em] text-(--haelka-ink-soft) xl:text-[1.15rem]">
-                <div
-                  ref={instagramMenuRef}
-                  className="relative"
-                  onMouseEnter={() => setInstagramOpen(true)}
-                  onMouseLeave={() => setInstagramOpen(false)}
-                >
-                  <button
-                    type="button"
-                    aria-label={messages.header.instagram.buttonAriaLabel}
-                    aria-haspopup="menu"
-                    aria-expanded={instagramOpen}
-                    aria-controls="instagram-popover"
-                    onClick={() => setInstagramOpen(true)}
-                    className="inline-flex h-12 w-12 items-center justify-center rounded-full text-(--haelka-ink-soft) transition-colors duration-300 hover:text-(--haelka-ink) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--haelka-peanut)"
-                  >
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      className="h-7 w-7"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
-                      <circle cx="12" cy="12" r="4" />
-                      <circle
-                        cx="17.4"
-                        cy="6.6"
-                        r="0.9"
-                        fill="currentColor"
-                        stroke="none"
-                      />
-                    </svg>
-                  </button>
-
-                  <div
-                    id="instagram-popover"
-                    role="menu"
-                    aria-label={messages.header.instagram.menuAriaLabel}
-                    className={`absolute right-0 top-10 z-60 w-70 origin-top-right rounded-2xl border border-[rgba(92,76,66,0.12)] bg-[rgba(255,252,248,0.98)] p-2 shadow-[0_18px_45px_rgba(92,76,66,0.16)] backdrop-blur-sm transition-all duration-300 ease-out ${
-                      instagramOpen
-                        ? "pointer-events-auto scale-100 opacity-100"
-                        : "pointer-events-none scale-95 opacity-0"
-                    }`}
-                  >
-                    <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-[0.08em] text-(--haelka-ink-soft)">
-                      {messages.header.instagram.menuTitle}
-                    </p>
-
-                    {messages.header.instagram.accounts.map((account) => (
-                      <a
-                        key={account.url}
-                        href={account.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        role="menuitem"
-                        onClick={() => setInstagramOpen(false)}
-                        className="block rounded-xl px-3 py-2.5 transition-all duration-300 hover:bg-[rgba(201,178,162,0.14)] focus:outline-none focus-visible:ring-2 focus-visible:ring-(--haelka-peanut)"
-                      >
-                        <p className="text-sm font-semibold tracking-[0.01em] text-(--haelka-ink)">
-                          {account.title}
-                        </p>
-                        <p className="text-xs text-(--haelka-ink-soft)">
-                          {account.description}
-                        </p>
-                      </a>
-                    ))}
-                  </div>
-                </div>
+                <InstagramMenu
+                  messages={messages}
+                  popoverId="instagram-popover-desktop"
+                  buttonClassName="inline-flex h-12 w-12 items-center justify-center rounded-full text-(--haelka-ink-soft) transition-colors duration-300 hover:text-(--haelka-ink) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--haelka-peanut)"
+                  iconClassName="h-7 w-7"
+                  popoverClassName="absolute right-0 top-10 z-60 w-70 origin-top-right rounded-2xl border border-[rgba(92,76,66,0.12)] bg-[rgba(255,252,248,0.98)] p-2 shadow-[0_18px_45px_rgba(92,76,66,0.16)] backdrop-blur-sm transition-all duration-300 ease-out"
+                />
 
                 <div
                   aria-label={messages.header.languageLabel}
@@ -377,34 +291,15 @@ export default function Navbar() {
               />
             </Link>
 
-            <a
-              href={site.contact.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={messages.header.instagram.buttonAriaLabel}
-              className="inline-flex h-11 w-11 items-center justify-self-end rounded-full text-(--haelka-ink-soft) transition-colors duration-300 hover:text-(--haelka-ink) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--haelka-peanut)"
-            >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                className="mx-auto h-6 w-6"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
-                <circle cx="12" cy="12" r="4" />
-                <circle
-                  cx="17.4"
-                  cy="6.6"
-                  r="0.9"
-                  fill="currentColor"
-                  stroke="none"
-                />
-              </svg>
-            </a>
+            <div className="justify-self-end">
+              <InstagramMenu
+                messages={messages}
+                popoverId="instagram-popover-mobile"
+                buttonClassName="inline-flex h-11 w-11 items-center justify-center rounded-full text-(--haelka-ink-soft) transition-colors duration-300 hover:text-(--haelka-ink) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--haelka-peanut)"
+                iconClassName="h-6 w-6"
+                popoverClassName="absolute right-0 top-12 z-60 w-64 origin-top-right rounded-2xl border border-[rgba(92,76,66,0.12)] bg-[rgba(255,252,248,0.98)] p-2 shadow-[0_18px_45px_rgba(92,76,66,0.16)] backdrop-blur-sm transition-all duration-300 ease-out"
+              />
+            </div>
           </div>
 
           <div className="mx-auto flex w-full max-w-384 items-center gap-3 px-6 pb-2 sm:gap-4 sm:px-8">
@@ -533,5 +428,116 @@ function MobileNavDrawer({
         </nav>
       </div>
     </>
+  );
+}
+
+function InstagramMenu({
+  messages,
+  popoverId,
+  buttonClassName,
+  iconClassName,
+  popoverClassName,
+}: {
+  messages: Messages;
+  popoverId: string;
+  buttonClassName: string;
+  iconClassName: string;
+  popoverClassName: string;
+}) {
+  const [isOpen, setIsOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+
+    const onPointerDown = (event: MouseEvent | TouchEvent) => {
+      const target = event.target as Node | null;
+
+      if (!menuRef.current || !target) {
+        return;
+      }
+
+      if (!menuRef.current.contains(target)) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("touchstart", onPointerDown, { passive: true });
+
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("touchstart", onPointerDown);
+    };
+  }, [isOpen]);
+
+  return (
+    <div
+      ref={menuRef}
+      className="relative"
+      onMouseEnter={() => setIsOpen(true)}
+      onMouseLeave={() => setIsOpen(false)}
+    >
+      <button
+        type="button"
+        aria-label={messages.header.instagram.buttonAriaLabel}
+        aria-haspopup="menu"
+        aria-expanded={isOpen}
+        aria-controls={popoverId}
+        onClick={() => setIsOpen((open) => !open)}
+        className={buttonClassName}
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          className={iconClassName}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none" />
+        </svg>
+      </button>
+
+      <div
+        id={popoverId}
+        role="menu"
+        aria-label={messages.header.instagram.menuAriaLabel}
+        className={`${popoverClassName} ${
+          isOpen
+            ? "pointer-events-auto scale-100 opacity-100"
+            : "pointer-events-none scale-95 opacity-0"
+        }`}
+      >
+        <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-[0.08em] text-(--haelka-ink-soft)">
+          {messages.header.instagram.menuTitle}
+        </p>
+
+        {messages.header.instagram.accounts.map((account) => (
+          <a
+            key={account.url}
+            href={account.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            role="menuitem"
+            onClick={() => setIsOpen(false)}
+            className="block rounded-xl px-3 py-2.5 transition-all duration-300 hover:bg-[rgba(201,178,162,0.14)] focus:outline-none focus-visible:ring-2 focus-visible:ring-(--haelka-peanut)"
+          >
+            <p className="text-sm font-semibold tracking-[0.01em] text-(--haelka-ink)">
+              {account.title}
+            </p>
+            <p className="text-xs text-(--haelka-ink-soft)">
+              {account.description}
+            </p>
+          </a>
+        ))}
+      </div>
+    </div>
   );
 }

@@ -29,7 +29,10 @@ export type SiteConfig = {
   };
   assets: {
     logo: { primary: string; secondary: string };
-    hero: { main: string; slides: string[] };
+    hero: {
+      main: string;
+      slides: { desktop: string; mobile: string }[];
+    };
   };
   media: {
     pressLinks: { mag: string; milliyet: string };

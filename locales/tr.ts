@@ -50,10 +50,12 @@ export const tr: Messages = {
     hakkimda: {
       title: "Hakkımda",
       paragraphs: [
-        `Ben ${site.person.founderFirstName}.`,
-        "“Başka bir yol mümkün olmalı” diyen bir sesin peşinden, avukatlıktan porselene uzanan bir hikâyenin anlatıcısıyım.",
-        "Bir merakla, küçük bir denemeyle başlayan çamurla temas, zamanla bir tutkuya dönüştü. O tutkuyla birlikte önümde yeni bir yol açıldı.",
-        `${site.person.cityPair.tr} arasında, her iki şehrin de bana kattıklarıyla yoluma devam ediyorum. Şu anda ${site.person.studioLocation.tr}'nda bulunan atölyemde çalışmalarımı sürdürüyorum.`,
+        "Ben Hande",
+        "\"Başka bir yol mümkün olmalı.\" diyen bir sesin peşinden, avukatlıktan porselene uzanan bir hikâyenin anlatıcısıyım.",
+        "Porselen çamuruyla tanışmam, zamanla güçlü bir tutkuya dönüştü. Ürettikçe yalnızca yeni bir malzemeyi değil, kendimi ifade etmenin bambaşka bir yolunu da keşfettim.",
+        "İstanbul ve Antalya arasında, iki şehrin de bana kattıklarıyla üretmeye devam ediyorum. İstanbul'un hareketi, kültürü ve ilham veren çeşitliliğiyle; Antalya'nın doğası, ışığı ve sakinliği çalışmalarımın farklı katmanlarında kendine yer buluyor.",
+        "Bugün Antalya Konyaaltı'ndaki atölyemde her parçayı tek tek elde üretiyorum. Bazen bir sembolden, bazen bir cümleden, bazen doğadan ya da hayatın içindeki küçük bir karşılaşmadan ilham alıyorum.",
+        "Benim için porselen yalnızca kullanılan bir obje değil; hayatımıza eşlik eden, anıları saklayan ve bazen bize unuttuğumuz bir şeyi yeniden hatırlatan sessiz bir anlatıcı.",
       ],
     },
     markaHikayesi: {
@@ -68,7 +70,7 @@ export const tr: Messages = {
     },
     urunler: {
       title: "Ürünler",
-      paragraphs: ["El yapımı porselen ve seramik parçalarımız."],
+      paragraphs: ["El yapımı limoges porselen ve stoneware parçalarımız."],
     },
     basinda: {
       title: "Basında",

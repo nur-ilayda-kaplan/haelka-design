@@ -50,10 +50,12 @@ export const en: Messages = {
     hakkimda: {
       title: "About",
       paragraphs: [
-        `I am ${site.person.founderFirstName}.`,
-        "I am the narrator of a journey from law to porcelain, following an inner voice that said: “There must be another way.”",
-        "What began as curiosity and a small experiment with clay gradually turned into passion. With that passion, a new path opened in front of me.",
-        `I continue my path between ${site.person.cityPair.en}, carrying what both cities have given me. I currently work in my studio in ${site.person.studioLocation.en}.`,
+        "I'm Hande",
+        "I'm the narrator of a story that stretches from law to porcelain, following a voice that kept saying, \"There must be another way.\"",
+        "My encounter with porcelain clay slowly grew into a powerful passion. With every piece I created, I discovered not just a new material, but an entirely different way of expressing myself.",
+        "I continue to create between Istanbul and Antalya, drawing on what each city gives me. Istanbul's energy, culture, and inspiring diversity, and Antalya's nature, light, and calm, each find their place in different layers of my work.",
+        "Today, in my studio in Konyaaltı, Antalya, I make every piece by hand, one at a time. My inspiration comes from many places — sometimes a symbol, sometimes a sentence, sometimes nature, or a small encounter within everyday life.",
+        "For me, porcelain is more than an object to use; it's a quiet storyteller that accompanies our lives, holds onto memories, and sometimes reminds us of something we'd forgotten.",
       ],
     },
     markaHikayesi: {
@@ -68,7 +70,7 @@ export const en: Messages = {
     },
     urunler: {
       title: "Products",
-      paragraphs: ["Our handmade porcelain and ceramic pieces."],
+      paragraphs: ["Our handmade limoges porcelain and stoneware pieces."],
     },
     basinda: {
       title: "Press",

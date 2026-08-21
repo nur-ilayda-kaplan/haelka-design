@@ -39,18 +39,30 @@ export default function HeroSlideshow() {
   return (
     <section className="overflow-hidden bg-(--haelka-white-beige)">
       <div className="relative min-h-[max(26rem,calc(100vh_-_var(--header-height)))]">
-        {slideSources.map((source, index) => (
-          <Image
-            key={source}
-            src={source}
-            alt={messages.hero.imageAlt}
-            fill
-            priority={index === 0}
-            sizes="100vw"
-            className={`pointer-events-none object-cover object-center transition-opacity duration-1500 ease-in-out lg:object-[54%_56%] ${
+        {slideSources.map((slide, index) => (
+          <div
+            key={slide.desktop}
+            className={`absolute inset-0 transition-opacity duration-1500 ease-in-out ${
               activeSlide === index ? "opacity-100" : "opacity-0"
             }`}
-          />
+          >
+            <Image
+              src={slide.mobile}
+              alt={messages.hero.imageAlt}
+              fill
+              priority={index === 0}
+              sizes="100vw"
+              className="pointer-events-none block object-cover object-center lg:hidden"
+            />
+            <Image
+              src={slide.desktop}
+              alt={messages.hero.imageAlt}
+              fill
+              priority={index === 0}
+              sizes="100vw"
+              className="pointer-events-none hidden object-cover object-[54%_56%] lg:block"
+            />
+          </div>
         ))}
 
         <SlideshowNavButton

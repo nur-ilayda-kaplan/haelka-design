@@ -3,11 +3,11 @@
 import { useMemo } from "react";
 import { useReducedMotion, type Variants } from "framer-motion";
 
-const REVEAL_Y = 32;
-const REVEAL_DURATION = 1.1;
+const REVEAL_Y = 24;
+const REVEAL_DURATION = 0.9;
 const REVEAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-const REVEAL_STAGGER = 0.16;
-const REVEAL_BLUR = 6;
+const REVEAL_STAGGER = 0.08;
+const REVEAL_BLUR = 4;
 
 // Scroll-reveal variants shared by every section/card on the site. Framer
 // Motion doesn't auto-respect prefers-reduced-motion, so useReveal() swaps
@@ -22,7 +22,7 @@ export function useReveal() {
       visible: {
         transition: prefersReducedMotion
           ? {}
-          : { staggerChildren: REVEAL_STAGGER, delayChildren: 0.1 },
+          : { staggerChildren: REVEAL_STAGGER, delayChildren: 0 },
       },
     };
 

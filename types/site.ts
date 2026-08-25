@@ -78,5 +78,11 @@ export type SiteConfig = {
       twitterSite: string;
     };
     home: { title: string; description: string };
+    legal: {
+      kvkk: { title: string; description: string };
+      privacy: { title: string; description: string };
+      cookies: { title: string; description: string };
+      distanceSales: { title: string; description: string };
+    };
   };
 };

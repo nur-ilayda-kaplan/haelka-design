@@ -73,6 +73,13 @@ export const en: Messages = {
       title: "Products",
       paragraphs: ["Our handmade limoges porcelain and stoneware pieces."],
     },
+    sizdenGelenler: {
+      title: "Testimonials",
+      paragraphs: [
+        "Words shared with us by the customers who've welcomed our pieces into their lives.",
+      ],
+      ratingAriaLabelTemplate: "{rating} out of 5 stars",
+    },
     basinda: {
       title: "Press",
       intro: `Selected interviews and publications about ${site.brand.name}'s design journey.`,
@@ -101,6 +108,24 @@ export const en: Messages = {
       address: site.contact.address,
       note: "Instagram accounts are available from the icon in the top navigation.",
     },
+    newsletter: {
+      title: "Join Our Newsletter",
+      paragraphs: [
+        "Leave your email to hear about new series and studio news; a note from us, about once a month.",
+      ],
+      emailLabel: "Email address",
+      emailPlaceholder: "you@example.com",
+      consentTextBeforeLink: "I have read the ",
+      consentLinkText: "KVKK Disclosure Notice",
+      consentTextAfterLink:
+        " and agree that my email address may be processed for the purpose of sending the newsletter.",
+      submitLabel: "Subscribe",
+      submitPendingLabel: "Submitting…",
+      successMessage: "Thank you, you're now on our list.",
+      invalidEmailError: "Please enter a valid email address.",
+      consentRequiredError: "You must check the consent box to continue.",
+      genericError: "Something went wrong, please try again later.",
+    },
   },
   backToTop: {
     ariaLabel: "Back to top",
@@ -110,5 +135,15 @@ export const en: Messages = {
   },
   footer: {
     copyrightText: site.brand.name,
+    legalLinksLabel: "Legal links",
+    legalLinks: {
+      kvkk: "KVKK Disclosure Notice",
+      privacy: "Privacy Policy",
+      cookies: "Cookie Policy",
+      distanceSales: "Distance Sales Agreement",
+    },
+  },
+  legalPage: {
+    backToHome: "Back to homepage",
   },
 };

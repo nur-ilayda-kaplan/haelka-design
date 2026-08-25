@@ -54,7 +54,7 @@ export default function LandingTextSection({
         variants={container}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, margin: "-80px" }}
+        viewport={{ once: true, amount: 0.2 }}
       >
         {media ? (
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-14">

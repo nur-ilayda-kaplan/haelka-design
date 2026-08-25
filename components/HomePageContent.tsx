@@ -6,11 +6,14 @@ import { motion } from "framer-motion";
 import BackToTopButton from "@/components/BackToTopButton";
 import HeroSlideshow from "@/components/HeroSlideshow";
 import LandingTextSection from "@/components/LandingTextSection";
+import NewsletterForm from "@/components/NewsletterForm";
 import PressCard from "@/components/PressCard";
 import ProductCard from "@/components/ProductCard";
 import ProductModal from "@/components/ProductModal";
+import TestimonialCard from "@/components/TestimonialCard";
 import { useLanguage } from "@/components/LanguageProvider";
 import { site } from "@/data/site";
+import { testimonials } from "@/data/testimonials";
 import { typography } from "@/styles/typography";
 import { useReveal } from "@/lib/scrollReveal";
 import type { Product } from "@/types/product";
@@ -98,13 +101,37 @@ export default function HomePageContent({ products }: HomePageContentProps) {
         <motion.div
           className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:grid-cols-4 lg:auto-rows-fr lg:gap-8"
           variants={container}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-60px" }}
         >
           {products.map((product) => (
             <motion.div key={product.id} variants={item}>
               <ProductCard product={product} onSelect={setSelectedProduct} />
+            </motion.div>
+          ))}
+        </motion.div>
+      </LandingTextSection>
+
+      <LandingTextSection
+        id="sizden-gelenler"
+        backgroundClassName="bg-(--haelka-white-beige)"
+        sectionClassName={LANDING_SECTION_CLASS}
+        headingClassName={SECTION_HEADING_CLASS}
+        bodyClassName={SECTION_BODY_CLASS}
+        title={messages.home.sizdenGelenler.title}
+        paragraphs={messages.home.sizdenGelenler.paragraphs}
+        containerClassName="max-w-4xl lg:max-w-6xl"
+      >
+        <motion.div
+          className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:grid-cols-3 lg:auto-rows-fr lg:gap-8"
+          variants={container}
+        >
+          {testimonials.map((testimonial) => (
+            <motion.div key={testimonial.id} variants={item}>
+              <TestimonialCard
+                testimonial={testimonial}
+                ratingAriaLabelTemplate={
+                  messages.home.sizdenGelenler.ratingAriaLabelTemplate
+                }
+              />
             </motion.div>
           ))}
         </motion.div>
@@ -122,9 +149,6 @@ export default function HomePageContent({ products }: HomePageContentProps) {
         <motion.div
           className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6"
           variants={container}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-60px" }}
         >
           {messages.home.basinda.cards.map((card) => (
             <motion.div key={`${card.publication}-${card.title}`} variants={item}>
@@ -143,6 +167,19 @@ export default function HomePageContent({ products }: HomePageContentProps) {
         title={messages.home.iletisim.title}
         paragraphs={[messages.home.iletisim.address, messages.home.iletisim.note]}
       />
+
+      <LandingTextSection
+        id="bulten"
+        backgroundClassName="bg-(--haelka-chalk-beige)"
+        sectionClassName="py-16 lg:py-20"
+        headingClassName={SECTION_HEADING_CLASS}
+        bodyClassName={SECTION_BODY_CLASS}
+        title={messages.home.newsletter.title}
+        paragraphs={messages.home.newsletter.paragraphs}
+        containerClassName="max-w-2xl text-center"
+      >
+        <NewsletterForm />
+      </LandingTextSection>
 
       <ProductModal
         product={selectedProduct}

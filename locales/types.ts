@@ -4,6 +4,7 @@ export type NavKey =
   | "hakkimda"
   | "markaHikayesi"
   | "urunler"
+  | "sizdenGelenler"
   | "basinda"
   | "iletisim";
 
@@ -66,6 +67,11 @@ export type Messages = {
       title: string;
       paragraphs: string[];
     };
+    sizdenGelenler: {
+      title: string;
+      paragraphs: string[];
+      ratingAriaLabelTemplate: string;
+    };
     basinda: {
       title: string;
       intro: string;
@@ -76,6 +82,21 @@ export type Messages = {
       address: string;
       note: string;
     };
+    newsletter: {
+      title: string;
+      paragraphs: string[];
+      emailLabel: string;
+      emailPlaceholder: string;
+      consentTextBeforeLink: string;
+      consentLinkText: string;
+      consentTextAfterLink: string;
+      submitLabel: string;
+      submitPendingLabel: string;
+      successMessage: string;
+      invalidEmailError: string;
+      consentRequiredError: string;
+      genericError: string;
+    };
   };
   backToTop: {
     ariaLabel: string;
@@ -85,5 +106,15 @@ export type Messages = {
   };
   footer: {
     copyrightText: string;
+    legalLinksLabel: string;
+    legalLinks: {
+      kvkk: string;
+      privacy: string;
+      cookies: string;
+      distanceSales: string;
+    };
+  };
+  legalPage: {
+    backToHome: string;
   };
 };

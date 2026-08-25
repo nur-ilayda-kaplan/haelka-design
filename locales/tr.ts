@@ -73,6 +73,13 @@ export const tr: Messages = {
       title: "Ürünler",
       paragraphs: ["El yapımı limoges porselen ve stoneware parçalarımız."],
     },
+    sizdenGelenler: {
+      title: "Sizden Gelenler",
+      paragraphs: [
+        "Ürünlerimizle buluşan değerli müşterilerimizin bizimle paylaştığı satırlar.",
+      ],
+      ratingAriaLabelTemplate: "5 üzerinden {rating} yıldız",
+    },
     basinda: {
       title: "Basında",
       intro: `${site.brand.name}'nın tasarım yolculuğunu anlatan seçili röportajlar ve yayınlar.`,
@@ -102,6 +109,24 @@ export const tr: Messages = {
       address: site.contact.address,
       note: "Instagram hesapları sayfanın üst kısmındaki ikon üzerinden erişilebilir.",
     },
+    newsletter: {
+      title: "Bültenimize Katılın",
+      paragraphs: [
+        "Yeni serilerden ve atölyeden haberdar olmak için e-posta adresinizi bırakın; ayda bir yazımız kutunuza düşsün.",
+      ],
+      emailLabel: "E-posta adresi",
+      emailPlaceholder: "ornek@eposta.com",
+      consentTextBeforeLink: "",
+      consentLinkText: "KVKK Aydınlatma Metni'ni",
+      consentTextAfterLink:
+        " okudum, e-posta adresimin bülten göndermek amacıyla işlenmesini kabul ediyorum.",
+      submitLabel: "Katıl",
+      submitPendingLabel: "Gönderiliyor…",
+      successMessage: "Teşekkürler, bültenimize katıldınız.",
+      invalidEmailError: "Lütfen geçerli bir e-posta adresi girin.",
+      consentRequiredError: "Devam etmek için onay kutusunu işaretlemelisiniz.",
+      genericError: "Bir şeyler ters gitti, lütfen daha sonra tekrar deneyin.",
+    },
   },
   backToTop: {
     ariaLabel: "Yukarı çık",
@@ -111,5 +136,15 @@ export const tr: Messages = {
   },
   footer: {
     copyrightText: site.brand.name,
+    legalLinksLabel: "Yasal bağlantılar",
+    legalLinks: {
+      kvkk: "KVKK Aydınlatma Metni",
+      privacy: "Gizlilik Politikası",
+      cookies: "Çerez Politikası",
+      distanceSales: "Mesafeli Satış Sözleşmesi",
+    },
+  },
+  legalPage: {
+    backToHome: "Anasayfaya dön",
   },
 };

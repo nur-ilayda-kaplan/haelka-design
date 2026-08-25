@@ -93,5 +93,27 @@ export const site = {
       title: "Hael’ka - Anasayfa",
       description: "Hael’ka porselen ve seramik marka tanıtım sitesi",
     },
+    legal: {
+      kvkk: {
+        title: "Hael’ka - KVKK Aydınlatma Metni",
+        description:
+          "Hael’ka tarafından kişisel verilerin işlenmesine ilişkin KVKK aydınlatma metni.",
+      },
+      privacy: {
+        title: "Hael’ka - Gizlilik Politikası",
+        description:
+          "Hael’ka web sitesinin kişisel veri işleme yaklaşımını anlatan gizlilik politikası.",
+      },
+      cookies: {
+        title: "Hael’ka - Çerez Politikası",
+        description:
+          "Hael’ka web sitesinde kullanılan çerezler ve benzer teknolojiler hakkında bilgi.",
+      },
+      distanceSales: {
+        title: "Hael’ka - Mesafeli Satış Sözleşmesi",
+        description:
+          "Hael’ka'nın kendi web sitesi üzerinden satış yapması hâlinde geçerli olacak mesafeli satış sözleşmesi taslağı.",
+      },
+    },
   },
 } as const satisfies SiteConfig;

@@ -4,7 +4,6 @@ import { site } from "@/data/site";
 export const tr: Messages = {
   header: {
     logoAlt: `${site.brand.name} logo`,
-    searchAriaLabel: "Ara",
     navigationLabel: "Ana navigasyon",
     openMenu: "Menüyü aç",
     closeMenu: "Menüyü kapat",
@@ -17,18 +16,11 @@ export const tr: Messages = {
       buttonAriaLabel: "Instagram",
       menuAriaLabel: "Instagram hesapları",
       menuTitle: "Instagram Hesaplarımız",
-      accounts: [
-        {
-          title: site.social.instagramAccounts.primary.title,
-          description: site.social.instagramAccounts.primary.descriptionTr,
-          url: site.contact.instagramUrl,
-        },
-        {
-          title: site.social.instagramAccounts.founder.title,
-          description: site.social.instagramAccounts.founder.descriptionTr,
-          url: site.social.instagramAccounts.founder.url,
-        },
-      ],
+      accounts: site.social.instagramAccounts.map((account) => ({
+        title: account.title,
+        description: account.descriptionTr,
+        url: account.url,
+      })),
     },
   },
   languageSwitcher: {
@@ -79,6 +71,9 @@ export const tr: Messages = {
         "Ürünlerimizle buluşan değerli müşterilerimizin bizimle paylaştığı satırlar.",
       ],
       ratingAriaLabelTemplate: "5 üzerinden {rating} yıldız",
+      emptyStateTitle: "Yakında Burada",
+      emptyStateMessage:
+        "Şimdilik burası sessiz, ama yakında sizin hikayelerinizle dolacak. İlk yorumu bırakan siz olabilirsiniz.",
     },
     basinda: {
       title: "Basında",
@@ -107,15 +102,23 @@ export const tr: Messages = {
     iletisim: {
       title: "İletişim",
       address: site.contact.address,
-      note: "Instagram hesapları sayfanın üst kısmındaki ikon üzerinden erişilebilir.",
     },
     newsletter: {
-      title: "Bültenimize Katılın",
+      title: "Neden Sır Postası?",
       paragraphs: [
-        "Yeni serilerden ve atölyeden haberdar olmak için e-posta adresinizi bırakın; ayda bir yazımız kutunuza düşsün.",
+        "Çamurun ateşle dönüşürken onu koruyan, renklendiren ve parıldamasını sağlayan sır, gerçekten de küçük bir sır taşır içinde.",
+        "Şişede durduğu gibi durmaz. Isıyla buluşur, değişir, derinleşir; bazen beklediğinden bambaşka bir renkle çıkar karşına. Bu yüzden her fırın açılışı, yeni bir dünyanın kapısını aralamak gibidir.",
+        "Belki de en sevdiğim yanı bu: Dönüşümün sonucunu tam olarak bilememek ama yine de sürece güvenmek.",
+        "Şimdi Sır için haber uçurma zamanı.",
+        `Sır Postası, yalnızca yeni ${site.brand.name} hikâyelerini değil; ayda bir, sizi size hatırlatacak küçük mektupları da getirecek.`,
+        "Belki bir cümle. Belki bir hikâye. Belki tam zamanında karşınıza çıkan küçücük bir hatırlatma.",
+        `Sen de aramıza katılmak, yeni serilerden ve ${site.brand.name} buluşmalarından ilk sen haberdar olmak istersen aşağıdaki kutucuğa e-posta adresini bırak. Ayda bir, sana seni hatırlatacak Sır Postası sana da ulaşsın.`,
       ],
       emailLabel: "E-posta adresi",
       emailPlaceholder: "ornek@eposta.com",
+      emailSuggestionTemplate: "Bunu mu demek istediniz: {suggestion}?",
+      emailSuggestionApplyLabel: "Bunu kullan",
+      emailSuggestionDismissAriaLabel: "Öneriyi kapat",
       consentTextBeforeLink: "",
       consentLinkText: "KVKK Aydınlatma Metni'ni",
       consentTextAfterLink:

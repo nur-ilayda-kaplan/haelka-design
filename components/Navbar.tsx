@@ -139,25 +139,10 @@ export default function Navbar() {
         <div className="hidden lg:block">
           <div className="mx-auto w-full max-w-384 px-8 pb-1.5 pt-2 xl:px-10">
             <div className="grid grid-cols-[1fr_auto_1fr] items-center">
-              <button
-                type="button"
-                aria-label={messages.header.searchAriaLabel}
-                className="inline-flex h-10 w-10 items-center justify-center text-(--haelka-ink-soft) transition-colors duration-300 hover:text-(--haelka-ink) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--haelka-peanut)"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  className="h-7 w-7"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <circle cx="11" cy="11" r="6.6" />
-                  <path d="m16.2 16.2 4.3 4.3" />
-                </svg>
-              </button>
+              {/* Empty spacer keeps the grid's 1fr/auto/1fr symmetry so the
+                  logo stays centered against the Instagram/language block
+                  on the right, now that the search button is gone. */}
+              <div aria-hidden="true" />
 
               <Link
                 href="/"
@@ -193,10 +178,10 @@ export default function Navbar() {
                         type="button"
                         onClick={() => setLanguage(item.value)}
                         aria-pressed={language === item.value}
-                        className={`px-1.5 leading-none transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-(--haelka-peanut) ${
+                        className={`inline-flex items-center justify-center rounded-full px-3 py-1 leading-none transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-(--haelka-peanut) xl:px-3.5 xl:py-1.5 ${
                           language === item.value
-                            ? "text-(--haelka-ink)"
-                            : "hover:text-(--haelka-ink)"
+                            ? "bg-[rgba(201,178,162,0.28)] text-(--haelka-ink)"
+                            : "text-(--haelka-ink-soft) hover:text-(--haelka-ink)"
                         }`}
                       >
                         {messages.languageSwitcher[item.labelKey]}

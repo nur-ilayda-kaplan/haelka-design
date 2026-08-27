@@ -32,6 +32,9 @@ export default function NewsletterForm() {
     );
   }
 
+  const [suggestionBefore, suggestionAfter] =
+    messages.home.newsletter.emailSuggestionTemplate.split("{suggestion}");
+
   const errorMessage = email.isInvalid
     ? messages.home.newsletter.invalidEmailError
     : state?.status === "error"
@@ -80,6 +83,30 @@ export default function NewsletterForm() {
             : messages.home.newsletter.submitLabel}
         </button>
       </div>
+
+      {email.suggestion ? (
+        <p className="flex items-center gap-2 text-sm text-(--haelka-ink-soft)">
+          <span>
+            {suggestionBefore}
+            <button
+              type="button"
+              onClick={email.applySuggestion}
+              className="font-semibold text-(--haelka-ink) underline underline-offset-2 hover:text-(--haelka-peanut)"
+            >
+              {email.suggestion}
+            </button>
+            {suggestionAfter}
+          </span>
+          <button
+            type="button"
+            onClick={email.dismissSuggestion}
+            aria-label={messages.home.newsletter.emailSuggestionDismissAriaLabel}
+            className="text-(--haelka-ink-soft) hover:text-(--haelka-ink) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--haelka-peanut)"
+          >
+            ×
+          </button>
+        </p>
+      ) : null}
 
       <label className="flex items-start gap-2.5 text-sm text-(--haelka-ink-soft)">
         <input

@@ -39,20 +39,12 @@ export type SiteConfig = {
     pressLinks: { mag: string; milliyet: string };
   };
   social: {
-    instagramAccounts: {
-      primary: {
-        title: string;
-        descriptionTr: string;
-        descriptionEn: string;
-        url: string;
-      };
-      founder: {
-        title: string;
-        descriptionTr: string;
-        descriptionEn: string;
-        url: string;
-      };
-    };
+    instagramAccounts: readonly {
+      title: string;
+      descriptionTr: string;
+      descriptionEn: string;
+      url: string;
+    }[];
   };
   navigation: {
     labels: {

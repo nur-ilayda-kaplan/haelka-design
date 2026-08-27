@@ -27,7 +27,6 @@ export type InstagramAccountMessage = {
 export type Messages = {
   header: {
     logoAlt: string;
-    searchAriaLabel: string;
     navigationLabel: string;
     openMenu: string;
     closeMenu: string;
@@ -71,6 +70,8 @@ export type Messages = {
       title: string;
       paragraphs: string[];
       ratingAriaLabelTemplate: string;
+      emptyStateTitle: string;
+      emptyStateMessage: string;
     };
     basinda: {
       title: string;
@@ -80,13 +81,15 @@ export type Messages = {
     iletisim: {
       title: string;
       address: string;
-      note: string;
     };
     newsletter: {
       title: string;
       paragraphs: string[];
       emailLabel: string;
       emailPlaceholder: string;
+      emailSuggestionTemplate: string;
+      emailSuggestionApplyLabel: string;
+      emailSuggestionDismissAriaLabel: string;
       consentTextBeforeLink: string;
       consentLinkText: string;
       consentTextAfterLink: string;

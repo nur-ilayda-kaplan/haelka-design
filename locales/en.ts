@@ -4,7 +4,6 @@ import { site } from "@/data/site";
 export const en: Messages = {
   header: {
     logoAlt: `${site.brand.name} logo`,
-    searchAriaLabel: "Search",
     navigationLabel: "Main navigation",
     openMenu: "Open menu",
     closeMenu: "Close menu",
@@ -17,18 +16,11 @@ export const en: Messages = {
       buttonAriaLabel: "Instagram",
       menuAriaLabel: "Instagram accounts",
       menuTitle: "Instagram Accounts",
-      accounts: [
-        {
-          title: site.social.instagramAccounts.primary.title,
-          description: site.social.instagramAccounts.primary.descriptionEn,
-          url: site.contact.instagramUrl,
-        },
-        {
-          title: site.social.instagramAccounts.founder.title,
-          description: site.social.instagramAccounts.founder.descriptionEn,
-          url: site.social.instagramAccounts.founder.url,
-        },
-      ],
+      accounts: site.social.instagramAccounts.map((account) => ({
+        title: account.title,
+        description: account.descriptionEn,
+        url: account.url,
+      })),
     },
   },
   languageSwitcher: {
@@ -79,6 +71,9 @@ export const en: Messages = {
         "Words shared with us by the customers who've welcomed our pieces into their lives.",
       ],
       ratingAriaLabelTemplate: "{rating} out of 5 stars",
+      emptyStateTitle: "Coming Soon",
+      emptyStateMessage:
+        "This corner is quiet for now, but it will soon fill with your stories. You could be the first to leave a word.",
     },
     basinda: {
       title: "Press",
@@ -106,15 +101,23 @@ export const en: Messages = {
     iletisim: {
       title: "Contact",
       address: site.contact.address,
-      note: "Instagram accounts are available from the icon in the top navigation.",
     },
     newsletter: {
-      title: "Join Our Newsletter",
+      title: "Why The Glaze Letter?",
       paragraphs: [
-        "Leave your email to hear about new series and studio news; a note from us, about once a month.",
+        "The glaze that protects the clay, gives it color, and makes it shine as it transforms in fire truly carries a small secret of its own.",
+        "It never stays as it looks in the jar. It meets the heat, changes, deepens — and sometimes comes out in a color entirely different from what you expected. That's why opening the kiln always feels like opening the door to a new world.",
+        "Maybe that's what I love most about it: not knowing exactly how the transformation will turn out, yet trusting the process anyway.",
+        "Now it's time to send word — for the Glaze.",
+        `The Glaze Letter won't just bring you new ${site.brand.name} stories — once a month, it will bring small letters that remind you of yourself, too.`,
+        "Maybe a single sentence. Maybe a story. Maybe just a tiny reminder that arrives exactly when you need it.",
+        `If you'd like to join us — and be the first to hear about new series and ${site.brand.name} gatherings — leave your email address in the box below. Once a month, the Glaze Letter that reminds you of yourself will find its way to you, too.`,
       ],
       emailLabel: "Email address",
       emailPlaceholder: "you@example.com",
+      emailSuggestionTemplate: "Did you mean {suggestion}?",
+      emailSuggestionApplyLabel: "Use this",
+      emailSuggestionDismissAriaLabel: "Dismiss suggestion",
       consentTextBeforeLink: "I have read the ",
       consentLinkText: "KVKK Disclosure Notice",
       consentTextAfterLink:

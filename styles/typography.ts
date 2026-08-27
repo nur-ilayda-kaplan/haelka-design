@@ -1,6 +1,11 @@
 export const typography = {
-  sectionHeading:
-    "mb-4 text-4xl font-serif text-(--haelka-ink) transform-gpu transition-all duration-300 md:text-5xl md:hover:scale-[1.03] md:hover:-translate-y-0.5",
+  // No CSS transition/transform-gpu classes here on purpose: this heading is
+  // rendered as a motion.h2 driven by useReveal()'s shared item variant
+  // (opacity/y/filter). A CSS `transition` on the same element fights the
+  // Framer Motion-driven style writes frame-by-frame, producing a harsher,
+  // out-of-sync entrance than its sibling content. The hover micro-
+  // interaction lives in LandingTextSection's whileHover instead.
+  sectionHeading: "mb-4 text-4xl font-serif text-(--haelka-ink) md:text-5xl",
   sectionBody: "space-y-5 text-lg leading-relaxed text-(--haelka-ink-soft)",
   contactBody: "space-y-6 text-lg leading-relaxed text-(--haelka-ink-soft)",
   // Shared by the desktop header nav and the mobile drawer nav so both

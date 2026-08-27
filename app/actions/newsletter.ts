@@ -1,12 +1,18 @@
 "use server";
 
+import { headers } from "next/headers";
 import { isBrevoConfigured, subscribeToBrevoList } from "@/lib/brevo";
+import { isRateLimited } from "@/lib/rateLimit";
+import { isValidEmail } from "@/lib/validation";
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const RATE_LIMIT = { limit: 5, windowMs: 60_000 };
 
 export type NewsletterFormState =
   | { status: "success" }
-  | { status: "error"; code: "invalid_email" | "consent_required" | "generic" }
+  | {
+      status: "error";
+      code: "invalid_email" | "consent_required" | "rate_limited" | "generic";
+    }
   | undefined;
 
 export async function subscribeNewsletterAction(
@@ -16,11 +22,21 @@ export async function subscribeNewsletterAction(
   const email = String(formData.get("email") ?? "").trim();
   const consent = formData.get("consent") === "on";
 
+  const requestHeaders = await headers();
+  const ip =
+    requestHeaders.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    requestHeaders.get("x-real-ip") ||
+    "unknown";
+
+  if (isRateLimited(ip, RATE_LIMIT)) {
+    return { status: "error", code: "rate_limited" };
+  }
+
   if (!consent) {
     return { status: "error", code: "consent_required" };
   }
 
-  if (!EMAIL_PATTERN.test(email)) {
+  if (!isValidEmail(email)) {
     return { status: "error", code: "invalid_email" };
   }
 

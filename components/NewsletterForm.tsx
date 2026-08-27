@@ -1,12 +1,13 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, type FormEvent } from "react";
 import Link from "next/link";
 import {
   subscribeNewsletterAction,
   type NewsletterFormState,
 } from "@/app/actions/newsletter";
 import { useLanguage } from "@/components/LanguageProvider";
+import { useEmailField } from "@/hooks/use-email-field";
 
 export default function NewsletterForm() {
   const { messages } = useLanguage();
@@ -14,6 +15,14 @@ export default function NewsletterForm() {
     NewsletterFormState,
     FormData
   >(subscribeNewsletterAction, undefined);
+  const email = useEmailField();
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    email.markTouched();
+    if (!email.isValid) {
+      event.preventDefault();
+    }
+  }
 
   if (state?.status === "success") {
     return (
@@ -23,17 +32,24 @@ export default function NewsletterForm() {
     );
   }
 
-  const errorMessage =
-    state?.status === "error"
+  const errorMessage = email.isInvalid
+    ? messages.home.newsletter.invalidEmailError
+    : state?.status === "error"
       ? state.code === "invalid_email"
         ? messages.home.newsletter.invalidEmailError
         : state.code === "consent_required"
           ? messages.home.newsletter.consentRequiredError
-          : messages.home.newsletter.genericError
+          : state.code === "rate_limited"
+            ? messages.home.newsletter.rateLimitedError
+            : messages.home.newsletter.genericError
       : null;
 
   return (
-    <form action={formAction} className="mt-6 flex flex-col gap-4">
+    <form
+      action={formAction}
+      onSubmit={handleSubmit}
+      className="mt-6 flex flex-col gap-4"
+    >
       <div className="flex flex-col gap-3 sm:flex-row">
         <label className="sr-only" htmlFor="newsletter-email">
           {messages.home.newsletter.emailLabel}
@@ -43,12 +59,20 @@ export default function NewsletterForm() {
           type="email"
           name="email"
           required
+          value={email.value}
+          onChange={email.onChange}
+          onBlur={email.onBlur}
+          aria-invalid={email.isInvalid}
           placeholder={messages.home.newsletter.emailPlaceholder}
-          className="w-full flex-1 rounded-full border border-[rgba(92,76,66,0.2)] bg-(--haelka-white-beige) px-5 py-3 text-(--haelka-ink) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--haelka-peanut)"
+          className={`w-full flex-1 rounded-full border bg-(--haelka-white-beige) px-5 py-3 text-(--haelka-ink) focus:outline-none focus-visible:ring-2 ${
+            email.isInvalid
+              ? "border-red-500 focus-visible:ring-red-500"
+              : "border-[rgba(92,76,66,0.2)] focus-visible:ring-(--haelka-peanut)"
+          }`}
         />
         <button
           type="submit"
-          disabled={isPending}
+          disabled={isPending || email.isInvalid}
           className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-(--haelka-peanut) px-6 py-3 text-sm font-semibold text-white transition-opacity duration-300 hover:opacity-90 disabled:opacity-60"
         >
           {isPending

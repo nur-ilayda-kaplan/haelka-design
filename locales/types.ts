@@ -95,6 +95,7 @@ export type Messages = {
       successMessage: string;
       invalidEmailError: string;
       consentRequiredError: string;
+      rateLimitedError: string;
       genericError: string;
     };
   };

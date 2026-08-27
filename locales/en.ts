@@ -124,6 +124,7 @@ export const en: Messages = {
       successMessage: "Thank you, you're now on our list.",
       invalidEmailError: "Please enter a valid email address.",
       consentRequiredError: "You must check the consent box to continue.",
+      rateLimitedError: "Too many attempts, please try again in a minute.",
       genericError: "Something went wrong, please try again later.",
     },
   },

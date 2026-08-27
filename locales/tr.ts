@@ -123,8 +123,10 @@ export const tr: Messages = {
       submitLabel: "Katıl",
       submitPendingLabel: "Gönderiliyor…",
       successMessage: "Teşekkürler, bültenimize katıldınız.",
-      invalidEmailError: "Lütfen geçerli bir e-posta adresi girin.",
+      invalidEmailError: "Lütfen geçerli bir email adresi girin.",
       consentRequiredError: "Devam etmek için onay kutusunu işaretlemelisiniz.",
+      rateLimitedError:
+        "Çok fazla deneme yaptınız, lütfen bir dakika sonra tekrar deneyin.",
       genericError: "Bir şeyler ters gitti, lütfen daha sonra tekrar deneyin.",
     },
   },

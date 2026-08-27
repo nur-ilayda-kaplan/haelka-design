@@ -44,7 +44,7 @@ export default function ProductCard({ product, onSelect }: ProductCardProps) {
       className="group flex h-full w-full cursor-pointer flex-col text-left focus:outline-none"
     >
       <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-[rgba(92,76,66,0.12)] bg-[rgba(248,245,238,0.7)] shadow-[0_16px_38px_rgba(92,76,66,0.12)] transition-all duration-300 group-hover:shadow-[0_22px_46px_rgba(92,76,66,0.16)] group-focus-visible:ring-2 group-focus-visible:ring-(--haelka-peanut)">
-        <div className="relative aspect-square overflow-hidden lg:aspect-4/5">
+        <div className="relative aspect-3/4 overflow-hidden">
           {images.map((src, index) => (
             <Image
               key={src}

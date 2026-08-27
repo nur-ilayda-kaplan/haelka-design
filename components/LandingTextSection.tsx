@@ -35,7 +35,15 @@ export default function LandingTextSection({
 
   const textColumn = (
     <div>
-      <motion.h2 className={headingClassName} variants={item}>
+      <motion.h2
+        className={headingClassName}
+        variants={item}
+        whileHover={{
+          scale: 1.03,
+          y: -2,
+          transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] },
+        }}
+      >
         {title}
       </motion.h2>
       <motion.div className={bodyClassName} variants={item}>

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { updateProductAction } from "@/app/admin/actions";
 import AdminProductForm from "@/components/AdminProductForm";
-import { getProductById } from "@/lib/products";
+import { getProductById, getProductImages } from "@/lib/products";
 
 export default async function EditProductPage({
   params,
@@ -15,6 +15,8 @@ export default async function EditProductPage({
     notFound();
   }
 
+  const images = await getProductImages(id);
+
   return (
     <main className="mx-auto max-w-2xl px-6 py-10">
       <h1 className="font-serif text-2xl text-(--haelka-ink)">
@@ -24,6 +26,7 @@ export default async function EditProductPage({
         <AdminProductForm
           action={updateProductAction.bind(null, id)}
           product={product}
+          images={images}
           submitLabel="Değişiklikleri kaydet"
         />
       </div>

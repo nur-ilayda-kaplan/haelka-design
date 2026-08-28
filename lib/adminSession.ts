@@ -1,4 +1,6 @@
 import "server-only";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 
 export const ADMIN_SESSION_COOKIE = "haelka_admin_session";
 export const ADMIN_SESSION_MAX_AGE_SECONDS = 60 * 60 * 12; // 12 hours
@@ -92,4 +94,19 @@ export async function verifySessionToken(
 
   const expiresAt = Number(payload);
   return Number.isFinite(expiresAt) && Date.now() < expiresAt;
+}
+
+// middleware.ts already gates every /admin/* page load, but Server
+// Actions don't automatically inherit that check — as the admin surface
+// grows past a single module, every mutating action should call this
+// itself as its first line rather than relying solely on the page having
+// been gated on the way in.
+export async function requireAdminSession(): Promise<void> {
+  const cookieStore = await cookies();
+  const token = cookieStore.get(ADMIN_SESSION_COOKIE)?.value;
+  const isValid = await verifySessionToken(token);
+
+  if (!isValid) {
+    redirect("/admin/login");
+  }
 }

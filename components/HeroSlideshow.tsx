@@ -79,7 +79,7 @@ export default function HeroSlideshow() {
 
         <div className="pointer-events-none absolute inset-x-0 top-0 z-30 mx-auto w-full max-w-480 px-4 pt-[clamp(0.5rem,1.5vh,0.75rem)] pb-[clamp(1.25rem,5vh,3rem)] sm:px-8 lg:relative lg:px-24 lg:py-[clamp(1.25rem,6vh,5rem)]">
           {" "}
-          <h1 className="max-w-md text-[1.5rem] font-serif font-light leading-[1.15] text-(--color-hero-control-text) sm:text-[1.7rem] md:text-[2rem] lg:text-[3.2rem]">
+          <h1 className="max-w-md text-[1.5rem] font-serif font-light leading-[1.15] text-(--color-hero-control-text) sm:text-[1.5rem] md:text-[1.5em] lg:text-[2rem]">
             {messages.hero.title}
           </h1>
           <div

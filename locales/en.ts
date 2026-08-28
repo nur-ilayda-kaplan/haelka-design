@@ -33,7 +33,7 @@ export const en: Messages = {
     slideAriaLabel: "Go to photo {index}",
     title: "Each porcelain carries a story.",
     bodyLines: [
-      "It reminds you of yourself and keeps you company.",
+      "It reminds you of yourself.",
       "It helps you meet yourself again.",
     ],
     ctaLabel: site.ui.heroCta.en,
@@ -42,8 +42,8 @@ export const en: Messages = {
     hakkimda: {
       title: "About",
       paragraphs: [
-        "I'm Hande",
-        "I'm the narrator of a story that stretches from law to porcelain, following a voice that kept saying, \"There must be another way.\"",
+        "I'm Hande 🗝️",
+        'I\'m the narrator of a story that stretches from law to porcelain, following a voice that kept saying, "There must be another way."',
         "My encounter with porcelain clay slowly grew into a powerful passion. With every piece I created, I discovered not just a new material, but an entirely different way of expressing myself.",
         "I continue to create between Istanbul and Antalya, drawing on what each city gives me. Istanbul's energy, culture, and inspiring diversity, and Antalya's nature, light, and calm, each find their place in different layers of my work.",
         "Today, in my studio in Konyaaltı, Antalya, I make every piece by hand, one at a time. My inspiration comes from many places — sometimes a symbol, sometimes a sentence, sometimes nature, or a small encounter within everyday life.",
@@ -54,7 +54,7 @@ export const en: Messages = {
     markaHikayesi: {
       title: "Brand Story",
       paragraphs: [
-        `${site.brand.name} means “generous spirit”; it reminds us of ourselves.`,
+        `${site.brand.name} means “generous spirit”; It reminds us of who we are.`,
         "In a world where everything speeds up, moments are consumed quickly, and flawless forms are glorified, it embraces imperfect perfection.",
         "Each piece is handmade and unique. The traces it carries shape its character and lead it to its owner through its own story.",
         `${site.brand.name} quietly accompanies moments from daily life.`,

@@ -1,18 +1,63 @@
-import Image from "next/image";
 import Link from "next/link";
 import { logoutAction } from "@/app/admin/actions";
-import DeleteProductButton from "@/app/admin/DeleteProductButton";
-import { productCategories } from "@/data/products";
-import { getProducts } from "@/lib/products";
 
-export default async function AdminDashboardPage() {
-  const products = await getProducts();
+const MODULES: { href: string; label: string; description: string; active: boolean }[] = [
+  {
+    href: "/admin/products",
+    label: "Ürünler",
+    description: "Seri/ürün ekleme, düzenleme, çoklu görsel, durum ve planlama.",
+    active: true,
+  },
+  {
+    href: "/admin/activity-log",
+    label: "Etkinlik Geçmişi",
+    description: "Kim, ne zaman, ne yaptı — kayıt geçmişi.",
+    active: false,
+  },
+  {
+    href: "/admin/pages",
+    label: "Sayfalar",
+    description: "Hakkımda, Marka Hikayesi, İletişim gibi bölümlerin metin/görselleri.",
+    active: false,
+  },
+  {
+    href: "/admin/sliders",
+    label: "Sliderlar",
+    description: "Hero slideshow görselleri ve metinleri.",
+    active: false,
+  },
+  {
+    href: "/admin/testimonials",
+    label: "Sizden Gelenler",
+    description: "Müşteri yorumlarının eklenmesi ve onaylanması.",
+    active: false,
+  },
+  {
+    href: "/admin/menus",
+    label: "Menüler",
+    description: "Header/footer navigasyon linkleri.",
+    active: false,
+  },
+  {
+    href: "/admin/seo",
+    label: "SEO",
+    description: "Sayfa başına meta title/description/OG görseli.",
+    active: false,
+  },
+  {
+    href: "/admin/settings",
+    label: "Genel Ayarlar",
+    description: "Site adı, logo, iletişim ve sosyal medya bilgileri.",
+    active: false,
+  },
+];
 
+export default function AdminDashboardPage() {
   return (
     <main className="mx-auto max-w-4xl px-6 py-10">
       <div className="flex items-center justify-between">
         <h1 className="font-serif text-2xl text-(--haelka-ink)">
-          Ürün Yönetimi
+          Yönetim Paneli
         </h1>
         <form action={logoutAction}>
           <button
@@ -24,52 +69,31 @@ export default async function AdminDashboardPage() {
         </form>
       </div>
 
-      <Link
-        href="/admin/products/new"
-        className="mt-6 inline-flex items-center rounded-full bg-(--haelka-peanut) px-5 py-2.5 text-sm font-semibold text-white transition-opacity duration-300 hover:opacity-90"
-      >
-        + Yeni Ürün / Seri Ekle
-      </Link>
-
-      <ul className="mt-8 flex flex-col gap-4">
-        {products.map((product) => (
-          <li
-            key={product.id}
-            className="flex items-center gap-4 rounded-xl border border-[rgba(92,76,66,0.14)] p-4"
-          >
-            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg">
-              <Image
-                src={product.desktopImage}
-                alt={product.alt}
-                fill
-                sizes="64px"
-                className="object-cover"
-              />
-            </div>
-            <div className="flex-1">
-              <p className="font-serif text-lg text-(--haelka-ink)">
-                {product.title}
-              </p>
-              <p className="text-xs uppercase tracking-wide text-(--haelka-ink-soft)">
-                {productCategories[product.category].title.tr}
-              </p>
-            </div>
+      <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {MODULES.map((module) =>
+          module.active ? (
             <Link
-              href={`/admin/products/${product.id}/edit`}
-              className="text-sm text-(--haelka-peanut) underline"
+              key={module.href}
+              href={module.href}
+              className="rounded-xl border border-[rgba(92,76,66,0.14)] p-4 transition-colors duration-300 hover:bg-[rgba(201,178,162,0.12)]"
             >
-              Düzenle
+              <p className="font-serif text-lg text-(--haelka-ink)">{module.label}</p>
+              <p className="mt-1 text-sm text-(--haelka-ink-soft)">{module.description}</p>
             </Link>
-            <DeleteProductButton productId={product.id} />
-          </li>
-        ))}
-
-        {products.length === 0 ? (
-          <p className="text-sm text-(--haelka-ink-soft)">
-            Henüz ürün eklenmemiş.
-          </p>
-        ) : null}
-      </ul>
+          ) : (
+            <div
+              key={module.href}
+              className="rounded-xl border border-dashed border-[rgba(92,76,66,0.18)] p-4 opacity-60"
+            >
+              <p className="font-serif text-lg text-(--haelka-ink)">{module.label}</p>
+              <p className="mt-1 text-sm text-(--haelka-ink-soft)">{module.description}</p>
+              <p className="mt-2 text-xs uppercase tracking-wide text-(--haelka-ink-soft)">
+                Yakında
+              </p>
+            </div>
+          ),
+        )}
+      </div>
     </main>
   );
 }

@@ -8,6 +8,7 @@ import {
   createSessionToken,
   verifyAdminCredentials,
 } from "@/lib/adminSession";
+import { logActivity } from "@/lib/auditLog";
 
 export type LoginState = { error: string } | undefined;
 
@@ -31,6 +32,12 @@ export async function loginAction(
     sameSite: "lax",
     maxAge: ADMIN_SESSION_MAX_AGE_SECONDS,
     path: "/",
+  });
+
+  await logActivity({
+    action: "login",
+    entityType: "auth",
+    summary: `Giriş yapıldı: ${username}`,
   });
 
   redirect("/admin");

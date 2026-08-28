@@ -1,6 +1,5 @@
 // TASLAK METİN — bu içerik bir hukuk danışmanı tarafından incelenip
-// onaylanmadan yayına alınmamalıdır. Köşeli parantez içindeki alanlar
-// (ör. [Ticari unvan]) gerçek işletme bilgileriyle doldurulmalıdır.
+// onaylanmadan yayına alınmamalıdır.
 import { contact } from "@/data/contact";
 import type { LegalDocument } from "@/types/legal";
 
@@ -16,24 +15,23 @@ export const kvkkAydinlatmaMetni: { tr: LegalDocument; en: LegalDocument } = {
         heading: "Veri Sorumlusu",
         paragraphs: [
           "Kişisel verileriniz, veri sorumlusu sıfatıyla Hael'ka (Hande Kaplan) tarafından aşağıda açıklanan kapsamda işlenmektedir.",
-          `İletişim: ${contact.email}, ${contact.address}. [Ticari unvan ve varsa vergi dairesi/numarası bilgisi eklenecektir.]`,
+          `İletişim: ${contact.email}, ${contact.address}.`,
         ],
       },
       {
         heading: "İşlenen Kişisel Veri Kategorileri",
         listItems: [
-          "Kimlik bilgileri: ad, soyad (bülten kaydı, iletişim talepleri veya sipariş süreçlerinde paylaşmanız hâlinde)",
-          "İletişim bilgileri: e-posta adresi, paylaşmanız hâlinde telefon numarası",
+          "İletişim bilgileri: bülten kaydı sırasında paylaştığınız e-posta adresi",
           "İşlem güvenliği bilgileri: IP adresi, tarayıcı bilgisi gibi teknik log verileri",
           "Pazarlama bilgileri: bülten aboneliği tercihiniz",
+          "Bizimle doğrudan e-posta yoluyla iletişime geçmeniz hâlinde, e-postanızın içeriğinde paylaştığınız ad, soyad ve diğer bilgiler",
         ],
       },
       {
         heading: "Kişisel Verilerin İşlenme Amaçları",
         listItems: [
           "Bülten aboneliğinizin oluşturulması ve tarafınıza elektronik ileti gönderilmesi",
-          "İletişim talepleriniz ve sorularınızın yanıtlanması",
-          "Hael'ka'nın kendi web sitesi üzerinden satış yapması hâlinde sipariş süreçlerinin yürütülmesi",
+          "Tarafımıza e-posta yoluyla ilettiğiniz taleplerin ve sorularınızın yanıtlanması",
           "Yasal yükümlülüklerin yerine getirilmesi",
           "Web sitesinin güvenliğinin sağlanması ve kötüye kullanımın önlenmesi",
         ],
@@ -41,8 +39,8 @@ export const kvkkAydinlatmaMetni: { tr: LegalDocument; en: LegalDocument } = {
       {
         heading: "Kişisel Verilerin Toplanma Yöntemi ve Hukuki Sebebi",
         paragraphs: [
-          "Kişisel verileriniz, web sitemizdeki formları doldurmanız (örneğin bülten kayıt formu) yoluyla elektronik ortamda toplanmaktadır.",
-          "Kişisel verileriniz; bülten aboneliği gibi pazarlama amaçlı işlemler için KVKK m.5'te yer alan \"açık rızanın bulunması\" hukuki sebebine; web sitesi güvenliği gibi işlemler için ise \"ilgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla veri sorumlusunun meşru menfaati\" hukuki sebebine dayanılarak işlenmektedir.",
+          "Kişisel verileriniz, web sitemizdeki bülten kayıt formunu doldurmanız veya bizimle doğrudan e-posta yoluyla iletişime geçmeniz yoluyla elektronik ortamda toplanmaktadır.",
+          "Kişisel verileriniz; bülten aboneliği gibi pazarlama amaçlı işlemler için KVKK m.5'te yer alan \"açık rızanın bulunması\" hukuki sebebine; e-posta yoluyla ilettiğiniz talepler ile web sitesi güvenliği gibi işlemler için ise \"ilgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla veri sorumlusunun meşru menfaati\" hukuki sebebine dayanılarak işlenmektedir.",
         ],
       },
       {
@@ -79,7 +77,7 @@ export const kvkkAydinlatmaMetni: { tr: LegalDocument; en: LegalDocument } = {
       {
         heading: "Başvuru Yöntemi",
         paragraphs: [
-          `Yukarıdaki haklarınıza ilişkin taleplerinizi ${contact.email} adresine e-posta göndererek Hael'ka'ya iletebilirsiniz. [Yazılı başvuru için posta adresi eklenecektir.]`,
+          `Yukarıdaki haklarınıza ilişkin taleplerinizi ${contact.email} adresine e-posta göndererek Hael'ka'ya iletebilirsiniz.`,
           "Talebiniz, niteliğine göre en kısa sürede ve en geç 30 (otuz) gün içinde ücretsiz olarak sonuçlandırılır.",
         ],
       },
@@ -96,24 +94,23 @@ export const kvkkAydinlatmaMetni: { tr: LegalDocument; en: LegalDocument } = {
         heading: "Data Controller",
         paragraphs: [
           "Your personal data is processed by Hael'ka (Hande Kaplan) as the data controller, within the scope described below.",
-          `Contact: ${contact.email}, ${contact.address}. [Registered business name and tax office/number to be added.]`,
+          `Contact: ${contact.email}, ${contact.address}.`,
         ],
       },
       {
         heading: "Categories of Personal Data Processed",
         listItems: [
-          "Identity data: first and last name (where shared through newsletter sign-up, contact requests, or orders)",
-          "Contact data: email address, and phone number if shared",
+          "Contact data: the email address you share when signing up for our newsletter",
           "Transaction security data: technical log data such as IP address and browser information",
           "Marketing data: your newsletter subscription preference",
+          "If you contact us directly by email, any name or other information you choose to share in your message",
         ],
       },
       {
         heading: "Purposes of Processing",
         listItems: [
           "Creating your newsletter subscription and sending you electronic messages",
-          "Responding to your contact requests and questions",
-          "Fulfilling orders, should Hael'ka begin selling directly through its own website",
+          "Responding to requests and questions you send us by email",
           "Complying with legal obligations",
           "Maintaining the security of the website and preventing misuse",
         ],
@@ -121,8 +118,8 @@ export const kvkkAydinlatmaMetni: { tr: LegalDocument; en: LegalDocument } = {
       {
         heading: "Collection Method and Legal Basis",
         paragraphs: [
-          "Your personal data is collected electronically through forms on our website (for example, the newsletter sign-up form).",
-          "For marketing activities such as the newsletter, your data is processed based on your explicit consent (KVKK Art. 5); for activities such as website security, it is processed on the basis of our legitimate interest, provided this does not harm your fundamental rights and freedoms.",
+          "Your personal data is collected electronically through the newsletter sign-up form on our website, or when you contact us directly by email.",
+          "For marketing activities such as the newsletter, your data is processed based on your explicit consent (KVKK Art. 5); requests sent by email and activities such as website security are processed on the basis of our legitimate interest, provided this does not harm your fundamental rights and freedoms.",
         ],
       },
       {
@@ -159,7 +156,7 @@ export const kvkkAydinlatmaMetni: { tr: LegalDocument; en: LegalDocument } = {
       {
         heading: "How to Apply",
         paragraphs: [
-          `You may submit requests regarding the rights above to Hael'ka by emailing ${contact.email}. [A postal address for written applications will be added.]`,
+          `You may submit requests regarding the rights above to Hael'ka by emailing ${contact.email}.`,
           "Your request will be resolved free of charge as soon as possible, and within 30 days at the latest.",
         ],
       },

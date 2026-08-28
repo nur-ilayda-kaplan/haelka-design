@@ -33,7 +33,7 @@ export const tr: Messages = {
     slideAriaLabel: "{index}. fotoğrafa geç",
     title: "Her porselen bir hikaye taşır.",
     bodyLines: [
-      "Seni hatırlatır, sana eşlik eder.",
+      "Seni sana hatırlatır.",
       "Kendinle yeniden buluşmana vesile olur.",
     ],
     ctaLabel: site.ui.heroCta.tr,
@@ -42,8 +42,8 @@ export const tr: Messages = {
     hakkimda: {
       title: "Hakkımda",
       paragraphs: [
-        "Ben Hande",
-        "\"Başka bir yol mümkün olmalı.\" diyen bir sesin peşinden, avukatlıktan porselene uzanan bir hikâyenin anlatıcısıyım.",
+        "Ben Hande 🗝️",
+        '"Başka bir yol mümkün olmalı." diyen bir sesin peşinden, avukatlıktan porselene uzanan bir hikâyenin anlatıcısıyım.',
         "Porselen çamuruyla tanışmam, zamanla güçlü bir tutkuya dönüştü. Ürettikçe yalnızca yeni bir malzemeyi değil, kendimi ifade etmenin bambaşka bir yolunu da keşfettim.",
         "İstanbul ve Antalya arasında, iki şehrin de bana kattıklarıyla üretmeye devam ediyorum. İstanbul'un hareketi, kültürü ve ilham veren çeşitliliğiyle; Antalya'nın doğası, ışığı ve sakinliği çalışmalarımın farklı katmanlarında kendine yer buluyor.",
         "Bugün Antalya Konyaaltı'ndaki atölyemde her parçayı tek tek elde üretiyorum. Bazen bir sembolden, bazen bir cümleden, bazen doğadan ya da hayatın içindeki küçük bir karşılaşmadan ilham alıyorum.",
@@ -54,7 +54,7 @@ export const tr: Messages = {
     markaHikayesi: {
       title: "Marka Hikâyesi",
       paragraphs: [
-        `${site.brand.name}, “cömert ruh” anlamına gelir; bizi kendimize hatırlatır.`,
+        `${site.brand.name}, “cömert ruh” anlamına gelir; bizi bize hatırlatır.`,
         "Her şeyin hızlandığı, anların hızla tüketildiği, kusursuz formların öne çıkarıldığı bir dünyada kusurlu mükemmelliği ilke edinir.",
         "Her parça elde üretilir ve her biri kendine özgüdür. Taşıdığı izler, karakterini oluşturur; hikâyesiyle sahibini bulur.",
         `${site.brand.name}, hayatın içinden geçen anlara sessizce eşlik eder.`,

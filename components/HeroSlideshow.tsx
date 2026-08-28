@@ -79,11 +79,11 @@ export default function HeroSlideshow() {
 
         <div className="pointer-events-none absolute inset-x-0 top-0 z-30 mx-auto w-full max-w-480 px-4 pt-[clamp(0.5rem,1.5vh,0.75rem)] pb-[clamp(1.25rem,5vh,3rem)] sm:px-8 lg:relative lg:px-24 lg:py-[clamp(1.25rem,6vh,5rem)]">
           {" "}
-          <h1 className="max-w-md text-[1.5rem] font-serif font-light leading-[1.15] text-(--color-hero-control-text) sm:text-[1.5rem] md:text-[1.5em] lg:text-[2rem]">
+          <h1 className="max-w-md text-[1.1rem] font-serif font-light leading-[1.15] text-(--color-hero-control-text) sm:text-[1.1rem] md:text-[1.3em] lg:text-[1.5rem]">
             {messages.hero.title}
           </h1>
           <div
-            className={`mt-2 space-y-1.5 text-[0.9rem] leading-[1.3] text-(--color-hero-body-text) sm:text-[0.95rem] md:mt-[clamp(0.5rem,2vh,1rem)] md:text-[1.1rem] md:leading-[1.25]`}
+            className={`mt-1.5 space-y-1.5 text-[0.9rem] leading-[1.3] text-(--color-hero-body-text) sm:text-[0.95rem] md:mt-[clamp(0.45rem,1.75vh,0.9rem)] md:text-[1.1rem] md:leading-[1.25]`}
           >
             {messages.hero.bodyLines.map((line) => (
               <p key={line}>{line}</p>

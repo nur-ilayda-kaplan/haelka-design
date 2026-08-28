@@ -291,7 +291,7 @@ export default function Navbar() {
           <div className="mx-auto flex w-full max-w-384 items-center gap-3 px-6 pb-2 sm:gap-4 sm:px-8">
             <span className="h-[1.2px] flex-1 bg-(--color-accent)" />
             <p
-              className="whitespace-nowrap text-[1.2rem] leading-none text-(--color-accent) sm:text-[1.45rem]"
+              className="whitespace-nowrap text-[1.4rem] leading-none text-(--color-accent) sm:text-[1.45rem]"
               style={{ fontFamily: "var(--font-dancing-script)" }}
             >
               {messages.hero.slogan}
@@ -487,7 +487,13 @@ function InstagramMenu({
         >
           <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
           <circle cx="12" cy="12" r="4" />
-          <circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none" />
+          <circle
+            cx="17.4"
+            cy="6.6"
+            r="0.9"
+            fill="currentColor"
+            stroke="none"
+          />
         </svg>
       </button>
 

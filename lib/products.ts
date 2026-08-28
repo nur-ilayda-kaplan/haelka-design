@@ -1,10 +1,7 @@
 import "server-only";
 import { fallbackProducts } from "@/data/products";
-import {
-  publishDueScheduled,
-  publishedOrDueFilter,
-  type ContentStatus,
-} from "@/lib/contentStatus";
+import { publishedOrDueFilter, type ContentStatus } from "@/lib/contentStatus";
+import { publishDueScheduled } from "@/lib/contentStatus.server";
 import { getSupabaseServerClient, isSupabaseConfigured } from "@/lib/supabase";
 import type { AdminProduct, Product, ProductCategoryKey } from "@/types/product";
 

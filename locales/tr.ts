@@ -146,7 +146,6 @@ export const tr: Messages = {
       kvkk: "KVKK Aydınlatma Metni",
       privacy: "Gizlilik Politikası",
       cookies: "Çerez Politikası",
-      distanceSales: "Mesafeli Satış Sözleşmesi",
     },
   },
   legalPage: {

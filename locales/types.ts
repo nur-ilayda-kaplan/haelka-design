@@ -115,7 +115,6 @@ export type Messages = {
       kvkk: string;
       privacy: string;
       cookies: string;
-      distanceSales: string;
     };
   };
   legalPage: {

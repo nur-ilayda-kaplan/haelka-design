@@ -74,7 +74,6 @@ export type SiteConfig = {
       kvkk: { title: string; description: string };
       privacy: { title: string; description: string };
       cookies: { title: string; description: string };
-      distanceSales: { title: string; description: string };
     };
   };
 };

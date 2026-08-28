@@ -109,11 +109,6 @@ export const site = {
         description:
           "Hael’ka web sitesinde kullanılan çerezler ve benzer teknolojiler hakkında bilgi.",
       },
-      distanceSales: {
-        title: "Hael’ka - Mesafeli Satış Sözleşmesi",
-        description:
-          "Hael’ka'nın kendi web sitesi üzerinden satış yapması hâlinde geçerli olacak mesafeli satış sözleşmesi taslağı.",
-      },
     },
   },
 } as const satisfies SiteConfig;

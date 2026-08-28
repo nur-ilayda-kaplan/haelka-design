@@ -144,7 +144,6 @@ export const en: Messages = {
       kvkk: "KVKK Disclosure Notice",
       privacy: "Privacy Policy",
       cookies: "Cookie Policy",
-      distanceSales: "Distance Sales Agreement",
     },
   },
   legalPage: {

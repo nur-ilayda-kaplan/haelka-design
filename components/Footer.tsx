@@ -7,7 +7,6 @@ const LEGAL_LINKS = [
   { href: "/kvkk-aydinlatma-metni", key: "kvkk" },
   { href: "/gizlilik-politikasi", key: "privacy" },
   { href: "/cerez-politikasi", key: "cookies" },
-  { href: "/mesafeli-satis-sozlesmesi", key: "distanceSales" },
 ] as const;
 
 export default function Footer() {

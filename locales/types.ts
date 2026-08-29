@@ -4,7 +4,6 @@ export type NavKey =
   | "hakkimda"
   | "markaHikayesi"
   | "urunler"
-  | "sizdenGelenler"
   | "basinda"
   | "iletisim";
 
@@ -66,13 +65,6 @@ export type Messages = {
       title: string;
       paragraphs: string[];
     };
-    sizdenGelenler: {
-      title: string;
-      paragraphs: string[];
-      ratingAriaLabelTemplate: string;
-      emptyStateTitle: string;
-      emptyStateMessage: string;
-    };
     basinda: {
       title: string;
       intro: string;
@@ -107,6 +99,11 @@ export type Messages = {
   };
   productModal: {
     closeAriaLabel: string;
+  };
+  productCard: {
+    photoCounterTemplate: string;
+    previousPhotoAriaLabel: string;
+    nextPhotoAriaLabel: string;
   };
   footer: {
     copyrightText: string;

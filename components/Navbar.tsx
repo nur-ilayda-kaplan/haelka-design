@@ -17,7 +17,6 @@ const NAV_ITEMS = [
   { href: "/#hakkimda", key: "hakkimda" },
   { href: "/#marka-hikayesi", key: "markaHikayesi" },
   { href: "/#urunler", key: "urunler" },
-  { href: "/#sizden-gelenler", key: "sizdenGelenler" },
   { href: "/#basinda", key: "basinda" },
   { href: "/#iletisim", key: "iletisim" },
 ] as const satisfies ReadonlyArray<{ href: string; key: NavKey }>;

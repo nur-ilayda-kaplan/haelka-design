@@ -65,16 +65,6 @@ export const tr: Messages = {
       title: "Ürünler",
       paragraphs: ["El yapımı limoges porselen ve stoneware parçalarımız."],
     },
-    sizdenGelenler: {
-      title: "Sizden Gelenler",
-      paragraphs: [
-        "Ürünlerimizle buluşan değerli müşterilerimizin bizimle paylaştığı satırlar.",
-      ],
-      ratingAriaLabelTemplate: "5 üzerinden {rating} yıldız",
-      emptyStateTitle: "Yakında Burada",
-      emptyStateMessage:
-        "Şimdilik burası sessiz, ama yakında sizin hikayelerinizle dolacak. İlk yorumu bırakan siz olabilirsiniz.",
-    },
     basinda: {
       title: "Basında",
       intro: `${site.brand.name}'nın tasarım yolculuğunu anlatan seçili röportajlar ve yayınlar.`,
@@ -138,6 +128,11 @@ export const tr: Messages = {
   },
   productModal: {
     closeAriaLabel: "Kapat",
+  },
+  productCard: {
+    photoCounterTemplate: "{current}. fotoğraf, toplam {total}",
+    previousPhotoAriaLabel: "Önceki fotoğraf",
+    nextPhotoAriaLabel: "Sonraki fotoğraf",
   },
   footer: {
     copyrightText: site.brand.name,

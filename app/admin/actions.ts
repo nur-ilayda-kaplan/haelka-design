@@ -63,7 +63,9 @@ function readProductFields(formData: FormData) {
 
   return {
     title: String(formData.get("title") ?? "").trim(),
+    titleEn: String(formData.get("titleEn") ?? "").trim() || null,
     description: String(formData.get("description") ?? "").trim(),
+    descriptionEn: String(formData.get("descriptionEn") ?? "").trim() || null,
     category: (String(formData.get("category") ?? "collection") ||
       "collection") as ProductCategoryKey,
     status,
@@ -80,8 +82,16 @@ export async function createProductAction(
 ): Promise<ProductFormState> {
   await requireAdminSession();
 
-  const { title, description, category, status, scheduledAtRaw, imageFiles } =
-    readProductFields(formData);
+  const {
+    title,
+    titleEn,
+    description,
+    descriptionEn,
+    category,
+    status,
+    scheduledAtRaw,
+    imageFiles,
+  } = readProductFields(formData);
 
   if (!title || !description) {
     return { error: "Başlık ve açıklama zorunludur." };
@@ -109,7 +119,9 @@ export async function createProductAction(
     .insert({
       slug: slugify(title),
       title,
+      title_en: titleEn,
       description,
+      description_en: descriptionEn,
       category,
       image_url: imageUrls[0],
       sort_order: Date.now(),
@@ -156,8 +168,16 @@ export async function updateProductAction(
 ): Promise<ProductFormState> {
   await requireAdminSession();
 
-  const { title, description, category, status, scheduledAtRaw, imageFiles } =
-    readProductFields(formData);
+  const {
+    title,
+    titleEn,
+    description,
+    descriptionEn,
+    category,
+    status,
+    scheduledAtRaw,
+    imageFiles,
+  } = readProductFields(formData);
 
   if (!title || !description) {
     return { error: "Başlık ve açıklama zorunludur." };
@@ -180,7 +200,9 @@ export async function updateProductAction(
 
   const updates: {
     title: string;
+    title_en: string | null;
     description: string;
+    description_en: string | null;
     category: ProductCategoryKey;
     status: ContentStatus;
     scheduled_at: string | null;
@@ -189,7 +211,9 @@ export async function updateProductAction(
     image_url?: string;
   } = {
     title,
+    title_en: titleEn,
     description,
+    description_en: descriptionEn,
     category,
     status,
     scheduled_at: scheduledAt,

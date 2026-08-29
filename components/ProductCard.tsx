@@ -2,6 +2,7 @@
 
 import { useState, type KeyboardEvent, type MouseEvent } from "react";
 import Image from "next/image";
+import { useLanguage } from "@/components/LanguageProvider";
 import type { Product } from "@/types/product";
 
 type ProductCardProps = {
@@ -10,6 +11,13 @@ type ProductCardProps = {
 };
 
 export default function ProductCard({ product, onSelect }: ProductCardProps) {
+  const { language, messages } = useLanguage();
+  const title = language === "en" ? product.titleEn ?? product.title : product.title;
+  const description =
+    language === "en"
+      ? product.descriptionEn ?? product.description
+      : product.description;
+  const alt = language === "en" ? product.altEn ?? product.alt : product.alt;
   const images =
     product.images.length > 0 ? product.images : [product.desktopImage];
   const hasMultipleImages = images.length > 1;
@@ -49,7 +57,7 @@ export default function ProductCard({ product, onSelect }: ProductCardProps) {
             <Image
               key={src}
               src={src}
-              alt={product.alt}
+              alt={alt}
               fill
               loading={index === 0 ? undefined : "lazy"}
               priority={index === 0}
@@ -65,16 +73,18 @@ export default function ProductCard({ product, onSelect }: ProductCardProps) {
           {hasMultipleImages ? (
             <>
               <p className="sr-only" aria-live="polite">
-                {`${activeIndex + 1}. fotoğraf, toplam ${images.length}`}
+                {messages.productCard.photoCounterTemplate
+                  .replace("{current}", String(activeIndex + 1))
+                  .replace("{total}", String(images.length))}
               </p>
               <CardNavButton
                 direction="left"
-                ariaLabel="Önceki fotoğraf"
+                ariaLabel={messages.productCard.previousPhotoAriaLabel}
                 onClick={goToPrevious}
               />
               <CardNavButton
                 direction="right"
-                ariaLabel="Sonraki fotoğraf"
+                ariaLabel={messages.productCard.nextPhotoAriaLabel}
                 onClick={goToNext}
               />
             </>
@@ -82,10 +92,10 @@ export default function ProductCard({ product, onSelect }: ProductCardProps) {
         </div>
         <div className="flex flex-1 flex-col p-5 lg:p-7">
           <h3 className="font-serif text-xl text-(--haelka-ink) group-hover:opacity-90 lg:text-2xl">
-            {product.title}
+            {title}
           </h3>
           <p className="mt-2 flex-1 text-base text-(--haelka-ink-soft) line-clamp-3 whitespace-pre-line lg:mt-3 lg:line-clamp-4 lg:text-[1.05rem] lg:leading-relaxed">
-            {product.description}
+            {description}
           </p>
         </div>
       </article>

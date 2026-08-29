@@ -29,7 +29,7 @@ values
     'Demeter Serisi',
     E'Yunan mitolojisinde Demeter; toprağın, bereketin ve hasadın tanrıçasıdır.\nBu serideki noktalar, toprağa bırakılan bereket tohumlarını simgeliyor. Her biri bir niyeti, bir hayali, cesaretle atılan küçük bir adımı temsil ediyor.\nToprağa bırakılan her tohum gibi, hayat da bize sabrı öğretir. Her şeyin kendi zamanı vardır. Bazı tohumlar hemen filizlenir, bazıları ise sessizce kök salar. Ama sevgiyle ve özenle beslenen hiçbir emek karşılıksız kalmaz.\nDemeter Serisi; hayatınızdaki bereketi fark etmenizi, yeni tohumlar ekmekten vazgeçmemenizi ve belki de uzun zamandır içinizde sessizce büyüyen güzellikleri gün ışığına çıkarmanızı hatırlatmak için tasarlandı.',
     'collection',
-    '/images/hero/demeter/WhatsApp Image 2026-07-20 at 22.51.48 (1).jpeg',
+    '/images/hero/demeter/WhatsApp Image 2026-08-29 at 09.49.43.jpeg',
     0
   ),
   (
@@ -37,7 +37,7 @@ values
     'Belen Hanım Serisi',
     E'Türk mitolojisinde Pelen Ana olarak da anılan Belen Hanım, yolların, geçitlerin ve yolculukların koruyucusu olarak anlatılır.\nBu serideki çizgiler, yola çıkmayı simgeliyor.\nBazen daha ilk adımı atmadan vazgeçeriz hayallerimizden. Bazen de cesaret edemediğimiz için, bir yolun bize neler getirebileceğini hiç öğrenemeyiz.\nİşte tam o anda fısıldar Belen Hanım: "Cesaretle çık yola."\nBelki de en güzel yolculuklar; nereye varacağını bildiklerin değil, ilk adımı cesaretle attıklarındır.',
     'collection',
-    '/images/hero/belenhanım/WhatsApp Image 2026-07-20 at 22.57.50 (1).jpeg',
+    '/images/hero/belenhanım/WhatsApp Image 2026-08-29 at 09.48.53.jpeg',
     1
   ),
   (
@@ -45,7 +45,7 @@ values
     'Çakra Serisi',
     E'Yüzyıllardır çakralar, bedenimizdeki enerji merkezleri olarak anlatılır. Her biri farklı bir rengi, farklı bir duyguyu ve yaşamın başka bir alanını temsil eder.\nBu seri, bu kadim bilgiden ilham aldı.\nHer renk, kendimizle kurduğumuz bağın başka bir yönünü hatırlatıyor. Güvenmeyi, hissetmeyi, üretmeyi, sevmeyi, kendimizi ifade etmeyi ve sezgilerimize güvenmeyi…\nBelki de hayat, tam ihtiyacımız olanı bize bazen bir insanla, bazen bir cümleyle, bazen de bir renkle hatırlatıyordur.\nHangi renk sana göz kırpıyorsa, belki de hikâyen tam da oradan başlıyordur.',
     'collection',
-    '/images/hero/çakra/WhatsApp Image 2026-07-21 at 15.59.15.jpeg',
+    '/images/hero/çakra/WhatsApp Image 2026-08-29 at 09.48.07.jpeg',
     2
   ),
   (
@@ -53,7 +53,7 @@ values
     'Artemis Serisi',
     E'Doğaya baktığımızda insanlığı da anlarız aslında. Hayvanlar da bu hikâyenin en eski sembollerinden biri. Cesareti, dönüşümü, yeniden başlamayı, akışa güvenmeyi ve daha nice şeyi hatırlatırlar bize.\nAdını doğanın, yaban hayatının ve hayvanların koruyucusu Artemis\'ten alan bu seride her hayvan, taşıdığı sembolik anlamdan ve doğadaki kendine özgü hâlinden ilhamla porselene dönüştü.\nBelki karşımıza çıktığı anda, tam da o gün duymaya ihtiyacımız olan şeyi sessizce hatırlatsın diye.',
     'collection',
-    '/images/hero/artemis/WhatsApp Image 2026-07-24 at 17.34.11.jpeg',
+    '/images/hero/artemis/WhatsApp Image 2026-08-29 at 10.30.30.jpeg',
     3
   )
 on conflict (slug) do nothing;

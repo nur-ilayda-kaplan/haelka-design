@@ -35,16 +35,24 @@ function isLanguage(value: string | null): value is Language {
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>(() => {
-    if (typeof window !== "undefined") {
-      const stored = window.localStorage.getItem(STORAGE_KEY);
-      if (isLanguage(stored)) {
-        return stored;
-      }
-    }
+  // Always start at "tr" so the client's first render matches the
+  // server-rendered HTML (which has no access to localStorage). Reading a
+  // stored "en" preference here instead would mismatch the SSR output and
+  // break React hydration — Framer Motion's scroll-triggered sections
+  // (e.g. Basında) then get stuck at their "hidden" (opacity: 0) initial
+  // state instead of ever animating into view. The stored preference is
+  // applied a tick later, in the effect below, after hydration completes.
+  const [language, setLanguageState] = useState<Language>("tr");
 
-    return "tr";
-  });
+  useEffect(() => {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    if (isLanguage(stored)) {
+      // Intentional one-time sync from localStorage after the SSR-matching
+      // mount, not a state derivation — see the comment on `language` above.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setLanguageState(stored);
+    }
+  }, []);
 
   useEffect(() => {
     window.localStorage.setItem(STORAGE_KEY, language);
@@ -52,7 +60,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [language]);
 
   const value = useMemo(
-    () => ({ language, setLanguage, messages: MESSAGES[language] }),
+    () => ({ language, setLanguage: setLanguageState, messages: MESSAGES[language] }),
     [language],
   );
 

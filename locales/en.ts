@@ -65,16 +65,6 @@ export const en: Messages = {
       title: "Products",
       paragraphs: ["Our handmade limoges porcelain and stoneware pieces."],
     },
-    sizdenGelenler: {
-      title: "Testimonials",
-      paragraphs: [
-        "Words shared with us by the customers who've welcomed our pieces into their lives.",
-      ],
-      ratingAriaLabelTemplate: "{rating} out of 5 stars",
-      emptyStateTitle: "Coming Soon",
-      emptyStateMessage:
-        "This corner is quiet for now, but it will soon fill with your stories. You could be the first to leave a word.",
-    },
     basinda: {
       title: "Press",
       intro: `Selected interviews and publications about ${site.brand.name}'s design journey.`,
@@ -136,6 +126,11 @@ export const en: Messages = {
   },
   productModal: {
     closeAriaLabel: "Close",
+  },
+  productCard: {
+    photoCounterTemplate: "Photo {current} of {total}",
+    previousPhotoAriaLabel: "Previous photo",
+    nextPhotoAriaLabel: "Next photo",
   },
   footer: {
     copyrightText: site.brand.name,

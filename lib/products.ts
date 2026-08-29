@@ -11,7 +11,9 @@ type ProductRow = {
   id: string;
   slug: string;
   title: string;
+  title_en: string | null;
   description: string;
+  description_en: string | null;
   category: ProductCategoryKey;
   image_url: string;
   product_images: ProductImageJoinRow[];
@@ -22,8 +24,13 @@ type AdminProductRow = ProductRow & {
   scheduled_at: string | null;
 };
 
+// title_en/description_en require supabase/migrations/002_product_i18n.sql
+// to have been run — until then this select errors and getProducts() falls
+// back to fallbackProducts (see the catch below), so nothing crashes, but
+// Supabase-sourced products (if any) temporarily disappear from the public
+// site. Run the migration before/alongside deploying this file.
 const PRODUCT_COLUMNS =
-  "id, slug, title, description, category, image_url, product_images(image_url, sort_order)";
+  "id, slug, title, title_en, description, description_en, category, image_url, product_images(image_url, sort_order)";
 const ADMIN_PRODUCT_COLUMNS = `${PRODUCT_COLUMNS}, status, scheduled_at`;
 
 function imagesFromRow(row: ProductRow): string[] {
@@ -41,7 +48,9 @@ function rowToProduct(row: ProductRow): Product {
     id: row.id,
     slug: row.slug,
     title: row.title,
+    titleEn: row.title_en ?? undefined,
     description: row.description,
+    descriptionEn: row.description_en ?? undefined,
     category: row.category,
     desktopImage: images[0],
     mobileImage: images[0],

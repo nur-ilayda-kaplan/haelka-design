@@ -7,11 +7,18 @@ export type Product = {
   slug: string;
   title: string;
   description: string;
+  // English translations. Optional because Supabase-sourced rows may
+  // predate the title_en/description_en columns (see
+  // supabase/migrations/002_product_i18n.sql) — renderers fall back to
+  // the Turkish text when these are missing.
+  titleEn?: string;
+  descriptionEn?: string;
   category: ProductCategoryKey;
   desktopImage: string;
   mobileImage: string;
   images: string[];
   alt: string;
+  altEn?: string;
 };
 
 // Extends the public Product shape with admin-only fields — used by the

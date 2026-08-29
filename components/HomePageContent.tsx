@@ -11,10 +11,8 @@ import NewsletterForm from "@/components/NewsletterForm";
 import PressCard from "@/components/PressCard";
 import ProductCard from "@/components/ProductCard";
 import ProductModal from "@/components/ProductModal";
-import TestimonialCard from "@/components/TestimonialCard";
 import { useLanguage } from "@/components/LanguageProvider";
 import { site } from "@/data/site";
-import { testimonials } from "@/data/testimonials";
 import { typography } from "@/styles/typography";
 import { useReveal } from "@/lib/scrollReveal";
 import type { Product } from "@/types/product";
@@ -122,47 +120,6 @@ export default function HomePageContent({ products }: HomePageContentProps) {
       </LandingTextSection>
 
       <LandingTextSection
-        id="sizden-gelenler"
-        backgroundClassName="bg-(--haelka-white-beige)"
-        sectionClassName={LANDING_SECTION_CLASS}
-        headingClassName={SECTION_HEADING_CENTERED_CLASS}
-        bodyClassName={SECTION_BODY_CENTERED_CLASS}
-        title={messages.home.sizdenGelenler.title}
-        paragraphs={messages.home.sizdenGelenler.paragraphs}
-        containerClassName="max-w-4xl lg:max-w-6xl"
-      >
-        {testimonials.length > 0 ? (
-          <motion.div
-            className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:grid-cols-3 lg:auto-rows-fr lg:gap-8"
-            variants={container}
-          >
-            {testimonials.map((testimonial) => (
-              <motion.div key={testimonial.id} variants={item}>
-                <TestimonialCard
-                  testimonial={testimonial}
-                  ratingAriaLabelTemplate={
-                    messages.home.sizdenGelenler.ratingAriaLabelTemplate
-                  }
-                />
-              </motion.div>
-            ))}
-          </motion.div>
-        ) : (
-          <motion.div
-            variants={item}
-            className="mx-auto mt-10 flex max-w-md flex-col items-center gap-2 rounded-3xl border border-dashed border-[rgba(92,76,66,0.22)] bg-[rgba(248,245,238,0.5)] px-6 py-12 text-center"
-          >
-            <p className="font-serif text-xl text-(--haelka-ink)">
-              {messages.home.sizdenGelenler.emptyStateTitle}
-            </p>
-            <p className="text-(--haelka-ink-soft)">
-              {messages.home.sizdenGelenler.emptyStateMessage}
-            </p>
-          </motion.div>
-        )}
-      </LandingTextSection>
-
-      <LandingTextSection
         id="basinda"
         backgroundClassName="bg-(--haelka-neutral)"
         sectionClassName={LANDING_SECTION_CLASS}
@@ -172,11 +129,15 @@ export default function HomePageContent({ products }: HomePageContentProps) {
         paragraphs={[messages.home.basinda.intro]}
       >
         <motion.div
-          className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6"
+          className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 md:auto-rows-fr"
           variants={container}
         >
           {messages.home.basinda.cards.map((card) => (
-            <motion.div key={`${card.publication}-${card.title}`} variants={item}>
+            <motion.div
+              key={`${card.publication}-${card.title}`}
+              variants={item}
+              className="h-full"
+            >
               <PressCard card={card} />
             </motion.div>
           ))}

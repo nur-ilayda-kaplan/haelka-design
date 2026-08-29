@@ -108,7 +108,7 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
             <ProductImageSlider
               key={product.id}
               images={product.images}
-              alt={product.alt}
+              alt={language === "en" ? product.altEn ?? product.alt : product.alt}
             />
 
             <div className="flex flex-1 flex-col gap-4 p-6 sm:h-full sm:gap-5 sm:overflow-y-auto sm:p-8 lg:gap-6 lg:p-10">
@@ -119,10 +119,12 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
                 id="product-modal-title"
                 className="font-serif text-3xl text-(--haelka-ink) lg:text-4xl"
               >
-                {product.title}
+                {language === "en" ? product.titleEn ?? product.title : product.title}
               </h2>
               <p className="whitespace-pre-line text-base leading-relaxed text-(--haelka-ink-soft) lg:text-lg lg:leading-loose">
-                {product.description}
+                {language === "en"
+                  ? product.descriptionEn ?? product.description
+                  : product.description}
               </p>
             </div>
           </motion.div>

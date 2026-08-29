@@ -71,6 +71,16 @@ export default function AdminProductForm({
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm text-(--haelka-ink)">
+          Başlık (EN) — boş bırakılırsa İngilizce görünümde Türkçe başlık kullanılır
+          <input
+            type="text"
+            name="titleEn"
+            defaultValue={product?.titleEn}
+            className={INPUT_CLASS}
+          />
+        </label>
+
+        <label className="flex flex-col gap-1.5 text-sm text-(--haelka-ink)">
           Kategori
           <select
             name="category"
@@ -89,6 +99,16 @@ export default function AdminProductForm({
             required
             rows={10}
             defaultValue={product?.description}
+            className={`${INPUT_CLASS} resize-y`}
+          />
+        </label>
+
+        <label className="flex flex-col gap-1.5 text-sm text-(--haelka-ink)">
+          Hikaye / açıklama metni (EN) — boş bırakılırsa İngilizce görünümde Türkçe metin kullanılır
+          <textarea
+            name="descriptionEn"
+            rows={10}
+            defaultValue={product?.descriptionEn}
             className={`${INPUT_CLASS} resize-y`}
           />
         </label>

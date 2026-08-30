@@ -128,6 +128,8 @@ export const tr: Messages = {
   },
   productModal: {
     closeAriaLabel: "Kapat",
+    galleryAriaLabel: "Tüm fotoğraflar",
+    thumbnailAriaLabelTemplate: "{index}. görsele git",
   },
   productCard: {
     photoCounterTemplate: "{current}. fotoğraf, toplam {total}",

@@ -23,6 +23,9 @@ update products set published_at = created_at where published_at is null;
 -- 3. Multi-image gallery support. products.image_url is kept for now
 --    (used as the primary/thumbnail image) and will be dropped in the
 --    Phase 9 cleanup once every row has a matching product_images row.
+--    A future "is this a variant photo?" distinction (e.g. a nullable
+--    variant_id, or an image_type column) can be added the same additive
+--    way once variants exist — no reshape needed now.
 create table if not exists product_images (
   id uuid primary key default gen_random_uuid(),
   product_id uuid not null references products(id) on delete cascade,

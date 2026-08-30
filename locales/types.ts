@@ -99,6 +99,8 @@ export type Messages = {
   };
   productModal: {
     closeAriaLabel: string;
+    galleryAriaLabel: string;
+    thumbnailAriaLabelTemplate: string;
   };
   productCard: {
     photoCounterTemplate: string;

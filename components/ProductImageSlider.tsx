@@ -1,28 +1,31 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Image from "next/image";
 
 type ProductImageSliderProps = {
   images: string[];
   alt: string;
+  activeIndex: number;
+  onActiveIndexChange: (index: number) => void;
 };
 
 export default function ProductImageSlider({
   images,
   alt,
+  activeIndex,
+  onActiveIndexChange,
 }: ProductImageSliderProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
   const hasMultipleImages = images.length > 1;
   const MAX_DOTS = 10;
   const useDotIndicator = images.length <= MAX_DOTS;
 
   const goToPrevious = () => {
-    setActiveIndex((prev) => (prev - 1 + images.length) % images.length);
+    onActiveIndexChange((activeIndex - 1 + images.length) % images.length);
   };
 
   const goToNext = () => {
-    setActiveIndex((prev) => (prev + 1) % images.length);
+    onActiveIndexChange((activeIndex + 1) % images.length);
   };
 
   useEffect(() => {
@@ -41,10 +44,10 @@ export default function ProductImageSlider({
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hasMultipleImages]);
+  }, [hasMultipleImages, activeIndex, images.length]);
 
   return (
-    <div className="relative aspect-3/4 max-h-[90vh] w-full shrink-0 overflow-hidden sm:w-1/2">
+    <div className="relative aspect-3/4 max-h-[90vh] w-full overflow-hidden">
       {images.map((src, index) => (
         <Image
           key={src}
@@ -85,7 +88,7 @@ export default function ProductImageSlider({
                 <button
                   key={src}
                   type="button"
-                  onClick={() => setActiveIndex(index)}
+                  onClick={() => onActiveIndexChange(index)}
                   aria-label={`${index + 1}. fotoğrafa git`}
                   aria-current={activeIndex === index}
                   className={`pointer-events-auto h-1.5 rounded-full shadow-[0_0_0_1px_rgba(46,36,32,0.25)] transition-all duration-300 ${

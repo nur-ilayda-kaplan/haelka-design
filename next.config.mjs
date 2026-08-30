@@ -19,6 +19,11 @@ const nextConfig = {
         pathname: "/storage/v1/object/public/**",
       },
     ],
+    // Next only serves optimized images at qualities listed here (defaults
+    // to just [75]); ProductThumbnailGallery requests quality={35} for its
+    // small previews, so it must be added alongside the default 75 used
+    // everywhere else, or the optimizer 400s and the <Image> renders broken.
+    qualities: [35, 75],
   },
 };
 

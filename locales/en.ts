@@ -126,6 +126,8 @@ export const en: Messages = {
   },
   productModal: {
     closeAriaLabel: "Close",
+    galleryAriaLabel: "All photos",
+    thumbnailAriaLabelTemplate: "Go to photo {index}",
   },
   productCard: {
     photoCounterTemplate: "Photo {current} of {total}",

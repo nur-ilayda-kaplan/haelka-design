@@ -55,5 +55,13 @@ values
     'collection',
     '/images/hero/artemis/WhatsApp Image 2026-08-29 at 10.30.30.jpeg',
     3
+  ),
+  (
+    'gaia',
+    'Gaia Serisi',
+    E'Doğaya baktığımızda kendimizden bir şeyler buluruz aslında.\nToprağın tonlarında, bir çiçeğin açışında, yaprakların biçiminde, denizin mavisinde… Doğanın renkleri ve şekilleri, yüzyıllardır bize ilham veren en eski hikâyelerden biri.\nAdını, Yunan mitolojisinde yeryüzünün ve doğanın kendisi olarak kabul edilen Gaia\'dan alan bu seri; doğanın renklerinden, bitkilerinden ve onun içinde karşılaştığımız küçük figürlerden ilhamla porselene dönüştü.\nBazen bir çiçek, bazen bir yaprak, bazen yalnızca bir renk…\nDoğadan küçük bir parça, bize ait bir hikâyeye dönüşsün diye.',
+    'collection',
+    '/images/hero/gaia/WhatsApp Image 2026-08-30 at 11.04.54.jpeg',
+    4
   )
 on conflict (slug) do nothing;

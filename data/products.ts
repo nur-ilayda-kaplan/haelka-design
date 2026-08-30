@@ -104,10 +104,11 @@ export const fallbackProducts: Product[] = [
       "Perhaps life reminds us of exactly what we need, sometimes through a person, sometimes through a sentence, and sometimes through a color.\n" +
       "Whichever color catches your eye, maybe that's exactly where your story begins.",
     desktopImage:
-      "/images/hero/çakra/WhatsApp Image 2026-08-29 at 09.48.07.jpeg",
+      "/images/hero/çakra/WhatsApp Image 2026-08-29 at 09.48.15.jpeg",
     mobileImage:
-      "/images/hero/çakra/WhatsApp Image 2026-08-29 at 09.48.07.jpeg",
+      "/images/hero/çakra/WhatsApp Image 2026-08-29 at 09.48.15.jpeg",
     images: [
+      "/images/hero/çakra/WhatsApp Image 2026-08-29 at 09.48.15.jpeg",
       "/images/hero/çakra/WhatsApp Image 2026-08-29 at 09.48.07.jpeg",
       "/images/hero/çakra/WhatsApp Image 2026-08-29 at 09.48.08.jpeg",
       "/images/hero/çakra/WhatsApp Image 2026-08-29 at 09.48.09.jpeg",
@@ -116,7 +117,6 @@ export const fallbackProducts: Product[] = [
       "/images/hero/çakra/WhatsApp Image 2026-08-29 at 09.48.12.jpeg",
       "/images/hero/çakra/WhatsApp Image 2026-08-29 at 09.48.13.jpeg",
       "/images/hero/çakra/WhatsApp Image 2026-08-29 at 09.48.14.jpeg",
-      "/images/hero/çakra/WhatsApp Image 2026-08-29 at 09.48.15.jpeg",
     ],
     alt: "Çakra Serisi ürünü",
     altEn: "Chakra Collection product",
@@ -136,10 +136,12 @@ export const fallbackProducts: Product[] = [
       "Named after Artemis, guardian of nature, wildlife, and animals, in this collection every animal was shaped into porcelain, inspired by the symbolic meaning it carries and its own distinct presence in nature.\n" +
       "Perhaps, the moment it crosses your path, it quietly reminds you of exactly what you needed to hear that day.",
     desktopImage:
-      "/images/hero/artemis/WhatsApp Image 2026-08-29 at 10.30.30.jpeg",
+      "/images/hero/artemis/WhatsApp Image 2026-08-30 at 09.20.50 (1).jpeg",
     mobileImage:
-      "/images/hero/artemis/WhatsApp Image 2026-08-29 at 10.30.30.jpeg",
+      "/images/hero/artemis/WhatsApp Image 2026-08-30 at 09.20.50 (1).jpeg",
     images: [
+      "/images/hero/artemis/WhatsApp Image 2026-08-30 at 09.20.50 (1).jpeg",
+
       "/images/hero/artemis/WhatsApp Image 2026-08-29 at 10.30.30.jpeg",
       "/images/hero/artemis/WhatsApp Image 2026-08-29 at 10.30.31.jpeg",
       "/images/hero/artemis/WhatsApp Image 2026-08-29 at 10.30.31 (1).jpeg",
@@ -168,8 +170,54 @@ export const fallbackProducts: Product[] = [
       "/images/hero/artemis/WhatsApp Image 2026-08-29 at 11.48.24 (5).jpeg",
       "/images/hero/artemis/WhatsApp Image 2026-08-29 at 11.48.25.jpeg",
       "/images/hero/artemis/WhatsApp Image 2026-08-29 at 11.48.25 (1).jpeg",
+      "/images/hero/artemis/WhatsApp Image 2026-08-30 at 09.20.50.jpeg",
+      "/images/hero/artemis/WhatsApp Image 2026-08-30 at 09.20.50 (2).jpeg",
+      "/images/hero/artemis/WhatsApp Image 2026-08-30 at 09.20.50 (3).jpeg",
+      "/images/hero/artemis/WhatsApp Image 2026-08-30 at 09.20.50 (4).jpeg",
+      "/images/hero/artemis/WhatsApp Image 2026-08-30 at 09.20.51.jpeg",
+      "/images/hero/artemis/WhatsApp Image 2026-08-30 at 09.20.51 (1).jpeg",
     ],
     alt: "Artemis Serisi ürünü",
     altEn: "Artemis Collection product",
+  },
+  {
+    id: "gaia",
+    slug: "gaia",
+    title: "Gaia Serisi",
+    titleEn: "Gaia Collection",
+    category: "collection",
+    description:
+      "Doğaya baktığımızda kendimizden bir şeyler buluruz aslında.\n" +
+      "Toprağın tonlarında, bir çiçeğin açışında, yaprakların biçiminde, denizin mavisinde… Doğanın renkleri ve şekilleri, yüzyıllardır bize ilham veren en eski hikâyelerden biri.\n" +
+      "Adını, Yunan mitolojisinde yeryüzünün ve doğanın kendisi olarak kabul edilen Gaia'dan alan bu seri; doğanın renklerinden, bitkilerinden ve onun içinde karşılaştığımız küçük figürlerden ilhamla porselene dönüştü.\n" +
+      "Bazen bir çiçek, bazen bir yaprak, bazen yalnızca bir renk…\n" +
+      "Doğadan küçük bir parça, bize ait bir hikâyeye dönüşsün diye.",
+    descriptionEn:
+      "When we look at nature, we actually find pieces of ourselves in it.\n" +
+      "In the tones of the earth, the opening of a flower, the shape of a leaf, the blue of the sea… The colors and forms of nature are among the oldest stories that have inspired us for centuries.\n" +
+      "Named after Gaia — who in Greek mythology is regarded as the earth and nature itself — this collection was shaped into porcelain, inspired by nature's colors, its plants, and the small figures we come across within it.\n" +
+      "Sometimes a flower, sometimes a leaf, sometimes just a color…\n" +
+      "So that a small piece of nature might become a story that belongs to us.",
+    desktopImage:
+      "/images/hero/gaia/WhatsApp Image 2026-08-30 at 11.04.54.jpeg",
+    mobileImage: "/images/hero/gaia/WhatsApp Image 2026-08-30 at 11.04.54.jpeg",
+    images: [
+      "/images/hero/gaia/WhatsApp Image 2026-08-30 at 11.04.54.jpeg",
+      "/images/hero/gaia/WhatsApp Image 2026-08-30 at 11.04.54 (1).jpeg",
+      "/images/hero/gaia/WhatsApp Image 2026-08-30 at 11.04.54 (2).jpeg",
+      "/images/hero/gaia/WhatsApp Image 2026-08-30 at 11.04.54 (3).jpeg",
+      "/images/hero/gaia/WhatsApp Image 2026-08-30 at 11.04.55.jpeg",
+      "/images/hero/gaia/WhatsApp Image 2026-08-30 at 11.04.55 (1).jpeg",
+      "/images/hero/gaia/WhatsApp Image 2026-08-30 at 11.04.55 (2).jpeg",
+      "/images/hero/gaia/WhatsApp Image 2026-08-30 at 11.04.55 (3).jpeg",
+      "/images/hero/gaia/WhatsApp Image 2026-08-30 at 11.04.55 (4).jpeg",
+      "/images/hero/gaia/WhatsApp Image 2026-08-30 at 11.04.55 (5).jpeg",
+      "/images/hero/gaia/WhatsApp Image 2026-08-30 at 11.04.55 (6).jpeg",
+      "/images/hero/gaia/WhatsApp Image 2026-08-30 at 11.04.55 (7).jpeg",
+      "/images/hero/gaia/WhatsApp Image 2026-08-30 at 11.04.56.jpeg",
+      "/images/hero/gaia/WhatsApp Image 2026-08-30 at 11.04.56 (1).jpeg",
+    ],
+    alt: "Gaia Serisi ürünü",
+    altEn: "Gaia Collection product",
   },
 ];

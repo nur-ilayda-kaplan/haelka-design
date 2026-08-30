@@ -30,3 +30,8 @@ update products set
   title_en = 'Artemis Collection',
   description_en = E'When we look at nature, we come to understand humanity too. Animals are among the oldest symbols in this story. They remind us of courage, transformation, starting anew, trusting the flow, and so much more.\nNamed after Artemis, guardian of nature, wildlife, and animals, in this collection every animal was shaped into porcelain, inspired by the symbolic meaning it carries and its own distinct presence in nature.\nPerhaps, the moment it crosses your path, it quietly reminds you of exactly what you needed to hear that day.'
 where slug = 'artemis';
+
+update products set
+  title_en = 'Gaia Collection',
+  description_en = E'When we look at nature, we actually find pieces of ourselves in it.\nIn the tones of the earth, the opening of a flower, the shape of a leaf, the blue of the sea… The colors and forms of nature are among the oldest stories that have inspired us for centuries.\nNamed after Gaia — who in Greek mythology is regarded as the earth and nature itself — this collection was shaped into porcelain, inspired by nature\'s colors, its plants, and the small figures we come across within it.\nSometimes a flower, sometimes a leaf, sometimes just a color…\nSo that a small piece of nature might become a story that belongs to us.'
+where slug = 'gaia';

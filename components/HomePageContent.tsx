@@ -10,6 +10,7 @@ import LandingTextSection from "@/components/LandingTextSection";
 import NewsletterForm from "@/components/NewsletterForm";
 import PressCard from "@/components/PressCard";
 import ProductCard from "@/components/ProductCard";
+import ProductCarousel from "@/components/ProductCarousel";
 import ProductModal from "@/components/ProductModal";
 import { useLanguage } from "@/components/LanguageProvider";
 import { site } from "@/data/site";
@@ -41,6 +42,12 @@ const LANDING_SECTION_CLASS =
 
 const CONTACT_SECTION_CLASS =
   "py-20 lg:min-h-[50vh] lg:py-20 lg:flex lg:items-center";
+
+// Same as LANDING_SECTION_CLASS, plus overflow-x-hidden: the desktop
+// carousel below intentionally breaks out to full viewport width via
+// negative margins (see ProductCarousel), and this guards against that
+// introducing a page-level horizontal scrollbar on any browser/zoom combo.
+const URUNLER_SECTION_CLASS = `${LANDING_SECTION_CLASS} overflow-x-hidden`;
 
 type HomePageContentProps = {
   products: Product[];
@@ -100,15 +107,16 @@ export default function HomePageContent({ products }: HomePageContentProps) {
       <LandingTextSection
         id="urunler"
         backgroundClassName="bg-(--haelka-peach-cream)"
-        sectionClassName={LANDING_SECTION_CLASS}
+        sectionClassName={URUNLER_SECTION_CLASS}
         headingClassName={SECTION_HEADING_CENTERED_CLASS}
         bodyClassName={SECTION_BODY_CENTERED_CLASS}
         title={messages.home.urunler.title}
         paragraphs={messages.home.urunler.paragraphs}
         containerClassName="max-w-4xl lg:max-w-6xl"
       >
+        {/* Mobile/tablet: unchanged wrapping grid, hidden at lg and above. */}
         <motion.div
-          className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:grid-cols-4 lg:auto-rows-fr lg:gap-8"
+          className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:hidden lg:grid-cols-4 lg:auto-rows-fr lg:gap-8"
           variants={container}
         >
           {products.map((product) => (
@@ -117,6 +125,10 @@ export default function HomePageContent({ products }: HomePageContentProps) {
             </motion.div>
           ))}
         </motion.div>
+
+        {/* Desktop (lg+): single-row horizontal carousel, wider than the
+            section's own container — see ProductCarousel. */}
+        <ProductCarousel products={products} onSelect={setSelectedProduct} />
       </LandingTextSection>
 
       <LandingTextSection

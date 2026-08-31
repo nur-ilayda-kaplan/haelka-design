@@ -93,7 +93,7 @@ export const en: Messages = {
       address: site.contact.address,
     },
     newsletter: {
-      title: "Why The Glaze Letter?",
+      title: "The Glaze Letter",
       paragraphs: [
         "The glaze that protects the clay, gives it color, and makes it shine as it transforms in fire truly carries a small secret of its own.",
         "It never stays as it looks in the jar. It meets the heat, changes, deepens — and sometimes comes out in a color entirely different from what you expected. That's why opening the kiln always feels like opening the door to a new world.",

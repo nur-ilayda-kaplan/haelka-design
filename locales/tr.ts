@@ -94,7 +94,7 @@ export const tr: Messages = {
       address: site.contact.address,
     },
     newsletter: {
-      title: "Neden Sır Postası?",
+      title: "Sır Postası",
       paragraphs: [
         "Çamurun ateşle dönüşürken onu koruyan, renklendiren ve parıldamasını sağlayan sır, gerçekten de küçük bir sır taşır içinde.",
         "Şişede durduğu gibi durmaz. Isıyla buluşur, değişir, derinleşir; bazen beklediğinden bambaşka bir renkle çıkar karşına. Bu yüzden her fırın açılışı, yeni bir dünyanın kapısını aralamak gibidir.",

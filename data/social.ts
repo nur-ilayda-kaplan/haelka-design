@@ -14,10 +14,10 @@ export const social = {
         url: "https://www.instagram.com/haelkadesign",
       },
       {
-        title: "kucukbimola.haelka",
+        title: "byhandekaplan",
         descriptionTr: "Kurucu & Tasarımcı",
         descriptionEn: "Founder & Designer",
-        url: "https://www.instagram.com/kucukbimola.haelka/",
+        url: "https://www.instagram.com/byhandekaplan/",
       },
     ],
   },

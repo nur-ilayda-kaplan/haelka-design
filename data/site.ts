@@ -97,7 +97,10 @@ export const site = {
     },
     home: {
       title: "Hael’ka - Anasayfa",
-      description: "Hael’ka porselen ve seramik marka tanıtım sitesi",
+      description: {
+        tr: "Hael’ka el yapımı limoges porselen ve stoneware marka tanıtım sitesi",
+        en: "Hael'ka handmade limoges porcelain and stoneware brand presentation website",
+      },
     },
     legal: {
       kvkk: {

@@ -6,7 +6,10 @@ import { getProducts } from "@/lib/products";
 export const metadata = {
   ...buildPageMetadata({
     title: site.seo.home.title,
-    description: site.seo.home.description,
+    // No locale-based routing exists (single URL, client-side language
+    // toggle only), so crawlers that don't run JS — WhatsApp, Facebook,
+    // etc. — always see one static language. TR matches <html lang="tr">.
+    description: site.seo.home.description.tr,
     path: "/",
   }),
 };

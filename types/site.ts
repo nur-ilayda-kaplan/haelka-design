@@ -69,7 +69,7 @@ export type SiteConfig = {
       twitterCard: "summary" | "summary_large_image";
       twitterSite: string;
     };
-    home: { title: string; description: string };
+    home: { title: string; description: { tr: string; en: string } };
     legal: {
       kvkk: { title: string; description: string };
       privacy: { title: string; description: string };

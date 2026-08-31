@@ -1,176 +1,78 @@
-# Reusable Website Starter Template
+# Haelka
 
-Professional Next.js + React + TypeScript + Tailwind CSS starter built for fast client delivery without redesigning core UI structure.
+Production codebase for [haelkadesign.com](https://haelkadesign.com) — a bilingual (TR/EN) e-commerce marketing site for a porcelain/design brand, built with the Next.js App Router. Includes a product catalog backed by Supabase, a newsletter signup integrated with Brevo, and a session-protected admin panel for managing products.
 
 ## Stack
 
-- Next.js (App Router)
-- React
-- TypeScript
-- Tailwind CSS
-- MDX content pages
-- Framer Motion animations
+- **Framework:** Next.js 16 (App Router), React 19, TypeScript
+- **Styling:** Tailwind CSS v4, Framer Motion for animation
+- **Content:** MDX for long-form pages, custom i18n (`locales/tr.ts`, `locales/en.ts`)
+- **Data:** Supabase (Postgres) for the product catalog, with a static fallback dataset (`data/products.ts`) when Supabase isn't configured
+- **Email:** Brevo (Sendinblue) transactional API for newsletter signups
+- **Auth:** Cookie-based admin session, signed with HMAC-SHA256 (Web Crypto), no external auth provider
 
 ## Project Structure
 
 ```text
-app/
-components/
-	common/
-	layout/
-	products/
-	sections/
-	ui/
-content/
-data/
-hooks/
-lib/
-locales/
-public/
-	images/
-		hero/
-		products/
-		logo/
-		icons/
-styles/
-types/
+app/            Routes (App Router), including /admin
+components/     UI, layout, section, and product components
+data/           Site config, contact info, product fallback data
+hooks/          Custom React hooks
+lib/            Server-only integrations (Supabase, Brevo, admin session, audit log)
+locales/        TR/EN copy
+public/         Static assets and images
+scripts/        One-off maintenance scripts (e.g. seeding product images)
+supabase/       SQL schema and migrations
+styles/         Global styles
+types/          Shared TypeScript types
 ```
 
-## Run Locally
+## Getting Started
 
 ```bash
 npm install
+cp .env.local.example .env.local   # then fill in real values, see below
 npm run dev
 ```
 
-## Core Configuration Files
+The app runs at `http://localhost:3000`. Without Supabase/Brevo configured, the product catalog falls back to static data and the newsletter form/admin panel are disabled — the site still runs.
 
-- `data/site.ts`: brand, contact, social links, nav labels, CTA texts, assets, SEO defaults
-- `data/products.ts`: product catalog rendered by mapping
-- `locales/tr.ts` and `locales/en.ts`: all visible localized text
-- `app/globals.css`: global design tokens and theme variables
+### Environment Variables
 
-## Changing Colors
+Copy `.env.local.example` to `.env.local` and fill in real values. `.env.local` is gitignored and must never be committed.
 
-Edit only CSS variables in `app/globals.css`:
+| Variable | Purpose |
+| --- | --- |
+| `SUPABASE_URL` | Supabase project URL (Project Settings → API) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase service-role key, used server-side only |
+| `BREVO_API_KEY` | Brevo transactional API key, used for newsletter signups |
+| `BREVO_LIST_ID` | Numeric ID of the Brevo contact list to subscribe to |
+| `ADMIN_USERNAME` | Username for `/admin` login |
+| `ADMIN_PASSWORD` | Password for `/admin` login |
+| `ADMIN_SESSION_SECRET` | Random secret used to sign the admin session cookie |
 
-- `--primary`
-- `--secondary`
-- `--accent`
-- `--background`
-- `--surface`
-- `--text`
-- `--muted`
-- `--border`
+### Database Setup (optional, for local Supabase development)
 
-Tailwind is configured to consume these variables via `tailwind.config.js`.
+Run `supabase/schema.sql` and the migrations in `supabase/migrations/` (in order) in the Supabase SQL editor to create the `products` table and seed it.
 
-## Changing Logo
-
-1. Replace files in `public/images/logo/`.
-2. Update paths in `data/site.ts` under `assets.logo` if needed.
-
-## Changing Hero Images
-
-1. Replace files in `public/images/hero/`.
-2. Update `data/site.ts` under:
-   - `assets.hero.main`
-   - `assets.hero.slides`
-   - `assets.homeCategories`
-
-## Adding / Editing Products
-
-Edit `data/products.ts`.
-
-Each product supports:
-
-- `id`
-- `title`
-- `description`
-- `category`
-- `desktopImage`
-- `mobileImage`
-- `price` (optional)
-- `featured`
-- `slug`
-- `alt`
-
-Product pages and cards automatically render by mapping this array.
-
-## Changing Contact and Social Info
-
-Edit only `data/site.ts`:
-
-- `contact.email`
-- `contact.phone`
-- `contact.whatsappUrl`
-- `contact.instagramUrl`
-- `contact.facebookUrl`
-- `contact.address`
-
-## Localization (Adding Languages)
-
-Current languages:
-
-- `locales/tr.ts`
-- `locales/en.ts`
-
-To add a new language:
-
-1. Add new locale file in `locales/`.
-2. Extend language union in `locales/types.ts`.
-3. Register locale in `components/LanguageProvider.tsx`.
-4. Add language option where switchers are rendered.
-
-## SEO Configuration
-
-Global SEO is centralized in `data/site.ts` under `seo.global`.
-
-Reusable metadata builder:
-
-- `lib/seo.ts`
-
-Per-page metadata should use `buildPageMetadata(...)` to keep canonical, OG, and Twitter values consistent.
-
-## Theme Architecture
-
-Light mode is active by default.
-Dark mode tokens are prepared in `app/globals.css` with `[data-theme="dark"]` and can be enabled later without redesign.
-
-## Build and Quality Checks
+## Scripts
 
 ```bash
-npm run lint
-npm run build
+npm run dev             # start dev server
+npm run build            # production build
+npm run start             # start production server
+npm run lint               # ESLint
+npm run typecheck           # TypeScript, no emit
+npm run seed:product-images # one-time: seed product_images table from data/products.ts
 ```
 
-## Deployment
+## Notes on Architecture
 
-### Vercel
+- **Localization:** all visible copy lives in `locales/tr.ts` and `locales/en.ts`; see `components/LanguageProvider.tsx` for how locales are registered.
+- **SEO:** centralized in `data/site.ts` under `seo.global`, with a shared `buildPageMetadata()` helper in `lib/seo.ts`.
+- **Admin auth:** every `/admin/*` page is gated by `middleware.ts`; Server Actions additionally call `requireAdminSession()` directly since they don't inherit middleware guarantees.
+- **Theming:** design tokens (colors, spacing) are CSS variables in `app/globals.css`; dark mode tokens are prepared but inactive by default.
 
-1. Push repository to Git provider.
-2. Import project in Vercel.
-3. Build command: `npm run build`
-4. Start command: `npm run start`
+## License
 
-### Any Node Host
-
-```bash
-npm install
-npm run build
-npm run start
-```
-
-## Client Handover Checklist
-
-For a new client website, update:
-
-1. `data/site.ts`
-2. `data/products.ts`
-3. `locales/*.ts`
-4. `public/images/logo/*`
-5. `public/images/hero/*`
-6. `public/images/products/*`
-7. Color tokens in `app/globals.css`
-
-UI structure, responsiveness, spacing, and animation system remain intact.
+Private project, shared publicly for portfolio purposes. Not licensed for reuse.

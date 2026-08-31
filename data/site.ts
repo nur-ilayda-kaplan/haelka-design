@@ -25,7 +25,7 @@ export const site = {
     },
   },
   description: {
-    tr: "Hael’ka El yapımı limoges porselen ve stoneware marka tanıtım sitesi",
+    tr: "Hael’ka el yapımı limoges porselen ve stoneware marka tanıtım sitesi",
     en: "Hael'ka handmade limoges porcelain and stoneware pieces brand presentation website",
     heroTaglineEn: "Handmade Porcelain and Ceramics",
     heroBodyTr:

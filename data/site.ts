@@ -25,8 +25,8 @@ export const site = {
     },
   },
   description: {
-    tr: "Hael’ka porselen ve seramik marka tanıtım sitesi",
-    en: "Hael'ka porcelain and ceramics brand presentation website",
+    tr: "Hael’ka El yapımı limoges porselen ve stoneware marka tanıtım sitesi",
+    en: "Hael'ka handmade limoges porcelain and stoneware pieces brand presentation website",
     heroTaglineEn: "Handmade Porcelain and Ceramics",
     heroBodyTr:
       "Kusurlu mükemmelliği ilke edinen, elde üretilen porselen ve seramik parçaları.",
@@ -40,8 +40,14 @@ export const site = {
     hero: {
       main: "/images/hero/hero.jpeg",
       slides: [
-        { desktop: "/images/hero/9.png", mobile: "/images/hero/Responsive_2.png" },
-        { desktop: "/images/hero/4.png", mobile: "/images/hero/Responsive_1.png" },
+        {
+          desktop: "/images/hero/9.png",
+          mobile: "/images/hero/Responsive_2.png",
+        },
+        {
+          desktop: "/images/hero/4.png",
+          mobile: "/images/hero/Responsive_1.png",
+        },
       ],
     },
     about: {

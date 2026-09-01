@@ -104,6 +104,8 @@ export const tr: Messages = {
         "Belki bir cümle. Belki bir hikâye. Belki tam zamanında karşınıza çıkan küçücük bir hatırlatma.",
         `Sen de aramıza katılmak, yeni serilerden ve ${site.brand.name} buluşmalarından ilk sen haberdar olmak istersen aşağıdaki kutucuğa e-posta adresini bırak. Ayda bir, sana seni hatırlatacak Sır Postası sana da ulaşsın.`,
       ],
+      nameLabel: "Ad",
+      namePlaceholder: "Adınız",
       emailLabel: "E-posta adresi",
       emailPlaceholder: "ornek@eposta.com",
       emailSuggestionTemplate: "Bunu mu demek istediniz: {suggestion}?",
@@ -117,6 +119,7 @@ export const tr: Messages = {
       submitPendingLabel: "Gönderiliyor…",
       successMessage: "Teşekkürler, bültenimize katıldınız.",
       invalidEmailError: "Lütfen geçerli bir email adresi girin.",
+      invalidNameError: "Lütfen adınızı girin (en az 2 karakter).",
       consentRequiredError: "Devam etmek için onay kutusunu işaretlemelisiniz.",
       rateLimitedError:
         "Çok fazla deneme yaptınız, lütfen bir dakika sonra tekrar deneyin.",

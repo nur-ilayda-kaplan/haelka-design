@@ -3,7 +3,7 @@
 import { headers } from "next/headers";
 import { isBrevoConfigured, subscribeToBrevoList } from "@/lib/brevo";
 import { isRateLimited } from "@/lib/rateLimit";
-import { isValidEmail } from "@/lib/validation";
+import { isValidEmail, isValidFirstName } from "@/lib/validation";
 
 const RATE_LIMIT = { limit: 5, windowMs: 60_000 };
 
@@ -11,7 +11,12 @@ export type NewsletterFormState =
   | { status: "success" }
   | {
       status: "error";
-      code: "invalid_email" | "consent_required" | "rate_limited" | "generic";
+      code:
+        | "invalid_email"
+        | "invalid_name"
+        | "consent_required"
+        | "rate_limited"
+        | "generic";
     }
   | undefined;
 
@@ -20,6 +25,7 @@ export async function subscribeNewsletterAction(
   formData: FormData,
 ): Promise<NewsletterFormState> {
   const email = String(formData.get("email") ?? "").trim();
+  const firstName = String(formData.get("firstName") ?? "").trim();
   const consent = formData.get("consent") === "on";
 
   const requestHeaders = await headers();
@@ -40,6 +46,10 @@ export async function subscribeNewsletterAction(
     return { status: "error", code: "invalid_email" };
   }
 
+  if (!isValidFirstName(firstName)) {
+    return { status: "error", code: "invalid_name" };
+  }
+
   if (!isBrevoConfigured) {
     console.error(
       "Newsletter signup failed: Brevo is not configured (BREVO_API_KEY / BREVO_LIST_ID missing).",
@@ -48,7 +58,7 @@ export async function subscribeNewsletterAction(
   }
 
   try {
-    await subscribeToBrevoList(email);
+    await subscribeToBrevoList(email, firstName);
   } catch (error) {
     console.error("Newsletter signup failed:", (error as Error).message);
     return { status: "error", code: "generic" };

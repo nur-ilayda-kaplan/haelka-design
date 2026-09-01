@@ -7,6 +7,14 @@ export function isValidEmail(email: string): boolean {
   return EMAIL_PATTERN.test(email);
 }
 
+// Minimum length for a first name once trimmed — short enough to allow
+// legitimate short names, long enough to reject stray single-character input.
+export const MIN_FIRST_NAME_LENGTH = 2;
+
+export function isValidFirstName(firstName: string): boolean {
+  return firstName.trim().length >= MIN_FIRST_NAME_LENGTH;
+}
+
 // Providers we check user input against for likely typos (e.g. "gail.com"
 // -> "gmail.com"). Kept short and specific to well-known providers: a false
 // positive here would "correct" someone's legitimate, less common domain.

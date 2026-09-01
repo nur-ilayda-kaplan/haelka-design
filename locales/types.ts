@@ -77,6 +77,8 @@ export type Messages = {
     newsletter: {
       title: string;
       paragraphs: string[];
+      nameLabel: string;
+      namePlaceholder: string;
       emailLabel: string;
       emailPlaceholder: string;
       emailSuggestionTemplate: string;
@@ -89,6 +91,7 @@ export type Messages = {
       submitPendingLabel: string;
       successMessage: string;
       invalidEmailError: string;
+      invalidNameError: string;
       consentRequiredError: string;
       rateLimitedError: string;
       genericError: string;

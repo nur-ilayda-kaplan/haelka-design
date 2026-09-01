@@ -7,7 +7,10 @@ export const isBrevoConfigured = Boolean(BREVO_API_KEY && BREVO_LIST_ID);
 
 // Brevo's REST API is a single fetch call, so we talk to it directly
 // instead of pulling in their Node SDK as a dependency.
-export async function subscribeToBrevoList(email: string): Promise<void> {
+export async function subscribeToBrevoList(
+  email: string,
+  firstName: string,
+): Promise<void> {
   if (!BREVO_API_KEY || !BREVO_LIST_ID) {
     throw new Error(
       "Brevo is not configured. Set BREVO_API_KEY and BREVO_LIST_ID in your environment.",
@@ -23,6 +26,9 @@ export async function subscribeToBrevoList(email: string): Promise<void> {
     },
     body: JSON.stringify({
       email,
+      attributes: {
+        FIRSTNAME: firstName,
+      },
       listIds: [Number(BREVO_LIST_ID)],
       updateEnabled: true,
     }),

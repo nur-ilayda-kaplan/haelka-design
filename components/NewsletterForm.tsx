@@ -8,6 +8,7 @@ import {
 } from "@/app/actions/newsletter";
 import { useLanguage } from "@/components/LanguageProvider";
 import { useEmailField } from "@/hooks/use-email-field";
+import { useNameField } from "@/hooks/use-name-field";
 
 export default function NewsletterForm() {
   const { messages } = useLanguage();
@@ -16,10 +17,12 @@ export default function NewsletterForm() {
     FormData
   >(subscribeNewsletterAction, undefined);
   const email = useEmailField();
+  const name = useNameField();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     email.markTouched();
-    if (!email.isValid) {
+    name.markTouched();
+    if (!email.isValid || !name.isValid) {
       event.preventDefault();
     }
   }
@@ -35,17 +38,21 @@ export default function NewsletterForm() {
   const [suggestionBefore, suggestionAfter] =
     messages.home.newsletter.emailSuggestionTemplate.split("{suggestion}");
 
-  const errorMessage = email.isInvalid
-    ? messages.home.newsletter.invalidEmailError
-    : state?.status === "error"
-      ? state.code === "invalid_email"
-        ? messages.home.newsletter.invalidEmailError
-        : state.code === "consent_required"
-          ? messages.home.newsletter.consentRequiredError
-          : state.code === "rate_limited"
-            ? messages.home.newsletter.rateLimitedError
-            : messages.home.newsletter.genericError
-      : null;
+  const errorMessage = name.isInvalid
+    ? messages.home.newsletter.invalidNameError
+    : email.isInvalid
+      ? messages.home.newsletter.invalidEmailError
+      : state?.status === "error"
+        ? state.code === "invalid_email"
+          ? messages.home.newsletter.invalidEmailError
+          : state.code === "invalid_name"
+            ? messages.home.newsletter.invalidNameError
+            : state.code === "consent_required"
+              ? messages.home.newsletter.consentRequiredError
+              : state.code === "rate_limited"
+                ? messages.home.newsletter.rateLimitedError
+                : messages.home.newsletter.genericError
+        : null;
 
   return (
     <form
@@ -54,6 +61,25 @@ export default function NewsletterForm() {
       className="mt-6 flex flex-col gap-4"
     >
       <div className="flex flex-col gap-3 sm:flex-row">
+        <label className="sr-only" htmlFor="newsletter-name">
+          {messages.home.newsletter.nameLabel}
+        </label>
+        <input
+          id="newsletter-name"
+          type="text"
+          name="firstName"
+          required
+          value={name.value}
+          onChange={name.onChange}
+          onBlur={name.onBlur}
+          aria-invalid={name.isInvalid}
+          placeholder={messages.home.newsletter.namePlaceholder}
+          className={`w-full flex-1 rounded-full border bg-(--haelka-white-beige) px-5 py-3 text-(--haelka-ink) focus:outline-none focus-visible:ring-2 ${
+            name.isInvalid
+              ? "border-red-500 focus-visible:ring-red-500"
+              : "border-[rgba(92,76,66,0.2)] focus-visible:ring-(--haelka-peanut)"
+          }`}
+        />
         <label className="sr-only" htmlFor="newsletter-email">
           {messages.home.newsletter.emailLabel}
         </label>
@@ -75,7 +101,7 @@ export default function NewsletterForm() {
         />
         <button
           type="submit"
-          disabled={isPending || email.isInvalid}
+          disabled={isPending || email.isInvalid || name.isInvalid}
           className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-(--haelka-peanut) px-6 py-3 text-sm font-semibold text-white transition-opacity duration-300 hover:opacity-90 disabled:opacity-60"
         >
           {isPending

@@ -18,6 +18,7 @@ const NAV_ITEMS = [
   { href: "/#marka-hikayesi", key: "markaHikayesi" },
   { href: "/#urunler", key: "urunler" },
   { href: "/#basinda", key: "basinda" },
+  { href: "/#bulten", key: "bulten" },
   { href: "/#iletisim", key: "iletisim" },
 ] as const satisfies ReadonlyArray<{ href: string; key: NavKey }>;
 
@@ -35,6 +36,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
+  const stickyNavRef = useRef<HTMLElement | null>(null);
   const { language, setLanguage, messages } = useLanguage();
 
   useEffect(() => {
@@ -69,6 +71,33 @@ export default function Navbar() {
     return () => {
       resizeObserver.disconnect();
       window.removeEventListener("resize", updateHeaderHeightVar);
+    };
+  }, []);
+
+  // The sticky nav row is hidden (0 height) below lg, so this naturally
+  // measures 0 on mobile — matching the fact that nothing is sticky there.
+  useEffect(() => {
+    const stickyNav = stickyNavRef.current;
+    if (!stickyNav) {
+      return;
+    }
+
+    const updateStickyNavOffsetVar = () => {
+      document.documentElement.style.setProperty(
+        "--sticky-nav-offset",
+        `${stickyNav.offsetHeight}px`,
+      );
+    };
+
+    updateStickyNavOffsetVar();
+
+    const resizeObserver = new ResizeObserver(updateStickyNavOffsetVar);
+    resizeObserver.observe(stickyNav);
+    window.addEventListener("resize", updateStickyNavOffsetVar);
+
+    return () => {
+      resizeObserver.disconnect();
+      window.removeEventListener("resize", updateStickyNavOffsetVar);
     };
   }, []);
 
@@ -209,6 +238,7 @@ export default function Navbar() {
           </div>
 
           <nav
+            ref={stickyNavRef}
             aria-label={messages.header.navigationLabel}
             className="sticky top-0 z-50 border-t border-[rgba(92,76,66,0.1)] bg-(--haelka-white-beige) backdrop-blur-xl"
           >

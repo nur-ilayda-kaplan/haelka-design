@@ -46,6 +46,19 @@
   /* Actual rendered header height, measured at runtime by Navbar; this is only
      the pre-hydration fallback so the hero doesn't jump on first paint. */
   --header-height: 6rem;
+
+  /* Height of the sticky nav row (desktop only — mobile has no sticky
+     header), measured at runtime by Navbar. Used to offset anchor-link
+     scrolling so section headings don't land underneath it. 0 here is the
+     correct mobile value; the lg override below is only a pre-hydration
+     fallback for desktop. */
+  --sticky-nav-offset: 0px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --sticky-nav-offset: 3.5rem;
+  }
 }
 
 /* Theme architecture prepared for future client dark mode */
@@ -124,5 +137,11 @@ body.site-texture::before {
 html {
   font-size: clamp(16.5px, 0.25vw + 16px, 17.5px);
   scroll-behavior: smooth;
-  scroll-padding-top: 1rem;
+}
+
+/* Anchor-link targets on the homepage: offset by the sticky nav's real
+   height (see --sticky-nav-offset, measured in Navbar) so a heading never
+   lands underneath it, plus a little breathing room. */
+section[id] {
+  scroll-margin-top: calc(var(--sticky-nav-offset) + 1rem);
 }

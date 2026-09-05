@@ -5,6 +5,7 @@ export type NavKey =
   | "markaHikayesi"
   | "urunler"
   | "basinda"
+  | "bulten"
   | "iletisim";
 
 export type PressCardMessage = {

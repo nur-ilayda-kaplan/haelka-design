@@ -6,6 +6,7 @@ export const navigationLabels = {
     markaHikayesi: "MARKA HİKAYESİ",
     urunler: "ÜRÜNLER",
     basinda: "BASINDA",
+    bulten: "BÜLTEN",
     iletisim: "İLETİŞİM",
   },
   en: {
@@ -13,6 +14,7 @@ export const navigationLabels = {
     markaHikayesi: "BRAND STORY",
     urunler: "PRODUCTS",
     basinda: "PRESS",
+    bulten: "NEWSLETTER",
     iletisim: "CONTACT",
   },
 } as const satisfies {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import BackToTopButton from "@/components/BackToTopButton";
@@ -59,6 +59,33 @@ export default function HomePageContent({ products }: HomePageContentProps) {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(
     null,
   );
+
+  // Safety net for deep links (e.g. shared from Instagram bio/DM) that load
+  // the page fresh with a #section hash: the browser's own initial-load
+  // anchor scroll doesn't reliably land in the right place in every
+  // in-app/WebView browser, and can also fire before the sticky-nav-height
+  // CSS var (see Navbar) is set. Re-run it ourselves once the section
+  // elements exist, plus a delayed follow-up to correct for any late layout
+  // shift (webfonts, image decode) — both are instant (no smooth animation)
+  // since this is a correction, not user-initiated navigation.
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash) {
+      return;
+    }
+
+    const targetId = hash.slice(1);
+    const scrollToTarget = () => {
+      document.getElementById(targetId)?.scrollIntoView({
+        behavior: "auto",
+        block: "start",
+      });
+    };
+
+    scrollToTarget();
+    const timeoutId = window.setTimeout(scrollToTarget, 300);
+    return () => window.clearTimeout(timeoutId);
+  }, []);
 
   return (
     <main>

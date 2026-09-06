@@ -76,6 +76,20 @@ export default function HomePageContent({ products }: HomePageContentProps) {
     if (window.location.hash) {
       window.history.replaceState(null, "", window.location.pathname);
     }
+
+    // Opening a series via a #slug link (e.g. #demeter) never scrolls the
+    // page underneath the modal — it just opens straight on top of
+    // whatever the background happened to be (the top of the page, on a
+    // fresh load). Closing should land the visitor back among the other
+    // series, not stranded at the hero. Re-dispatch the reveal event too:
+    // if they arrived via that link, Ürünler's whileInView never fired
+    // either, so without this the section they land on would be blank.
+    window.dispatchEvent(
+      new CustomEvent(REVEAL_SECTION_EVENT, { detail: { id: "urunler" } }),
+    );
+    document
+      .getElementById("urunler")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   // Safety net for deep links (e.g. shared from Instagram bio/DM) that load

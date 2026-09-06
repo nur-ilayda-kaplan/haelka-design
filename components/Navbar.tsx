@@ -10,6 +10,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
 import { site } from "@/data/site";
+import { REVEAL_SECTION_EVENT } from "@/lib/scrollReveal";
 import { typography } from "@/styles/typography";
 import type { Language, NavKey } from "@/locales/types";
 
@@ -132,6 +133,14 @@ export default function Navbar() {
       window.history.pushState(null, "", `/${nextHash}`);
     }
 
+    // pushState doesn't fire a `hashchange` event, so HomePageContent's
+    // hash-driven reveal effect never runs for this click — dispatch the
+    // same event it dispatches itself, otherwise a section that hasn't
+    // been scrolled past yet (whileInView never fired) opens blank, as
+    // confirmed for Ürünler when tapped from the mobile menu.
+    window.dispatchEvent(
+      new CustomEvent(REVEAL_SECTION_EVENT, { detail: { id: targetId } }),
+    );
     target.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 

@@ -1,8 +1,9 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { motion } from "framer-motion";
-import { useReveal } from "@/lib/scrollReveal";
+import { REVEAL_SECTION_EVENT, useReveal } from "@/lib/scrollReveal";
 
 type LandingTextSectionProps = {
   id: string;
@@ -32,6 +33,29 @@ export default function LandingTextSection({
   mediaPosition = "right",
 }: LandingTextSectionProps) {
   const { container, item } = useReveal();
+  const [forceVisible, setForceVisible] = useState(false);
+
+  // Normally this section reveals when Framer Motion's `whileInView`
+  // below detects it entering the viewport via IntersectionObserver.
+  // That isn't guaranteed to fire for a #hash deep link that lands here
+  // without a real user scroll gesture — confirmed in the wild: the DOM
+  // position ends up correct, but content stays stuck at its "hidden"
+  // (opacity: 0) state until the visitor scrolls manually. HomePageContent
+  // dispatches this event right when it jumps here programmatically;
+  // flipping `animate` to the same "visible" variant string `whileInView`
+  // targets makes Framer Motion apply it immediately, propagating to the
+  // heading/body/children below via its normal variant-orchestration
+  // (the same mechanism that already drives the staggered scroll-reveal).
+  useEffect(() => {
+    const handleReveal = (event: Event) => {
+      const detail = (event as CustomEvent<{ id: string }>).detail;
+      if (detail?.id === id) {
+        setForceVisible(true);
+      }
+    };
+    window.addEventListener(REVEAL_SECTION_EVENT, handleReveal);
+    return () => window.removeEventListener(REVEAL_SECTION_EVENT, handleReveal);
+  }, [id]);
 
   const textColumn = (
     <div>
@@ -61,6 +85,7 @@ export default function LandingTextSection({
         className={`mx-auto w-full px-4 ${containerClassName}`}
         variants={container}
         initial="hidden"
+        animate={forceVisible ? "visible" : undefined}
         whileInView="visible"
         viewport={{ once: true, amount: 0.2 }}
       >

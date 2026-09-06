@@ -15,7 +15,7 @@ import ProductModal from "@/components/ProductModal";
 import { useLanguage } from "@/components/LanguageProvider";
 import { site } from "@/data/site";
 import { typography } from "@/styles/typography";
-import { useReveal } from "@/lib/scrollReveal";
+import { REVEAL_SECTION_EVENT, useReveal } from "@/lib/scrollReveal";
 import type { Product } from "@/types/product";
 
 const SECTION_HEADING_CLASS = typography.sectionHeading;
@@ -98,6 +98,17 @@ export default function HomePageContent({ products }: HomePageContentProps) {
       // `section[id]` scroll-margin-top rule in globals.css.
       const sectionEl = document.getElementById(targetId);
       if (sectionEl) {
+        // Each section's heading/body only fade in via Framer Motion's
+        // `whileInView`, which needs a real IntersectionObserver
+        // callback to fire — something that doesn't reliably happen for
+        // a programmatic jump straight to a section nobody has scrolled
+        // past yet (confirmed: DOM position was correct, opacity stayed
+        // 0 until the user scrolled manually). Tell that section's
+        // LandingTextSection to reveal itself immediately instead of
+        // waiting on the observer.
+        window.dispatchEvent(
+          new CustomEvent(REVEAL_SECTION_EVENT, { detail: { id: targetId } }),
+        );
         sectionEl.scrollIntoView({ behavior, block: "start" });
         return;
       }
@@ -123,9 +134,23 @@ export default function HomePageContent({ products }: HomePageContentProps) {
 
     const handleHashChange = () => applyHash(window.location.hash, "smooth");
     window.addEventListener("hashchange", handleHashChange);
+
+    // Some in-app browsers (Instagram, etc.) render the destination page
+    // in a hidden/backgrounded state for a moment before actually
+    // displaying it — scrolling and animations don't take effect on a
+    // hidden document, so if our attempts above ran during that window,
+    // this re-applies the hash once the page is actually visible.
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible" && window.location.hash) {
+        applyHash(window.location.hash, "auto");
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
     return () => {
       window.clearTimeout(timeoutId);
       window.removeEventListener("hashchange", handleHashChange);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, [products]);
 

@@ -60,32 +60,74 @@ export default function HomePageContent({ products }: HomePageContentProps) {
     null,
   );
 
-  // Safety net for deep links (e.g. shared from Instagram bio/DM) that load
-  // the page fresh with a #section hash: the browser's own initial-load
-  // anchor scroll doesn't reliably land in the right place in every
-  // in-app/WebView browser, and can also fire before the sticky-nav-height
-  // CSS var (see Navbar) is set. Re-run it ourselves once the section
-  // elements exist, plus a delayed follow-up to correct for any late layout
-  // shift (webfonts, image decode) — both are instant (no smooth animation)
-  // since this is a correction, not user-initiated navigation.
-  useEffect(() => {
-    const hash = window.location.hash;
-    if (!hash) {
-      return;
+  // Opening a series' detail modal pushes its slug as the URL hash (e.g.
+  // #cakra) so the link is shareable; closing clears it back to the root
+  // address. pushState/replaceState never trigger React re-renders or
+  // Next.js navigation on their own — they just edit the address bar.
+  const handleSelectProduct = (product: Product) => {
+    setSelectedProduct(product);
+    if (window.location.hash.slice(1) !== product.slug) {
+      window.history.pushState(null, "", `/#${product.slug}`);
     }
+  };
 
-    const targetId = hash.slice(1);
-    const scrollToTarget = () => {
-      document.getElementById(targetId)?.scrollIntoView({
-        behavior: "auto",
-        block: "start",
-      });
+  const handleCloseProductModal = () => {
+    setSelectedProduct(null);
+    if (window.location.hash) {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+  };
+
+  // Safety net for deep links (e.g. shared from Instagram bio/DM) that load
+  // the page fresh with a #section or #<product-slug> hash: the browser's
+  // own anchor scroll doesn't reliably land in the right place in every
+  // in-app/WebView browser, and can fire before the sticky-nav-height CSS
+  // var (see Navbar) is set. Also re-runs on hashchange so clicking a
+  // section/product link while already on the page works too, and so the
+  // browser back button (which turns our pushState above into a hash
+  // removal) closes the modal it opened.
+  useEffect(() => {
+    const applyHash = (hash: string, behavior: ScrollBehavior) => {
+      const targetId = hash.slice(1);
+      if (!targetId) {
+        setSelectedProduct((current) => (current ? null : current));
+        return;
+      }
+
+      // Real page sections (id="hakkimda" etc.) — offset via the
+      // `section[id]` scroll-margin-top rule in globals.css.
+      const sectionEl = document.getElementById(targetId);
+      if (sectionEl) {
+        sectionEl.scrollIntoView({ behavior, block: "start" });
+        return;
+      }
+
+      // Otherwise, see if it's a series slug and open its detail modal.
+      const matchedProduct = products.find(
+        (product) => product.slug === targetId,
+      );
+      if (matchedProduct) {
+        setSelectedProduct(matchedProduct);
+      }
     };
 
-    scrollToTarget();
-    const timeoutId = window.setTimeout(scrollToTarget, 300);
-    return () => window.clearTimeout(timeoutId);
-  }, []);
+    const hash = window.location.hash;
+    let timeoutId: number | undefined;
+    if (hash) {
+      applyHash(hash, "auto");
+      // Delayed follow-up corrects for late layout shift (webfonts, image
+      // decode) — instant (no smooth animation) since this is a
+      // correction, not user-initiated navigation.
+      timeoutId = window.setTimeout(() => applyHash(hash, "auto"), 300);
+    }
+
+    const handleHashChange = () => applyHash(window.location.hash, "smooth");
+    window.addEventListener("hashchange", handleHashChange);
+    return () => {
+      window.clearTimeout(timeoutId);
+      window.removeEventListener("hashchange", handleHashChange);
+    };
+  }, [products]);
 
   return (
     <main>
@@ -148,14 +190,14 @@ export default function HomePageContent({ products }: HomePageContentProps) {
         >
           {products.map((product) => (
             <motion.div key={product.id} variants={item}>
-              <ProductCard product={product} onSelect={setSelectedProduct} />
+              <ProductCard product={product} onSelect={handleSelectProduct} />
             </motion.div>
           ))}
         </motion.div>
 
         {/* Desktop (lg+): single-row horizontal carousel, wider than the
             section's own container — see ProductCarousel. */}
-        <ProductCarousel products={products} onSelect={setSelectedProduct} />
+        <ProductCarousel products={products} onSelect={handleSelectProduct} />
       </LandingTextSection>
 
       <LandingTextSection
@@ -251,7 +293,7 @@ export default function HomePageContent({ products }: HomePageContentProps) {
 
       <ProductModal
         product={selectedProduct}
-        onClose={() => setSelectedProduct(null)}
+        onClose={handleCloseProductModal}
       />
 
       <BackToTopButton />
